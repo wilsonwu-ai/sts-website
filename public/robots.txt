@@ -1,0 +1,3 @@
+# Approval build. Not the production site.
+User-agent: *
+Disallow: /

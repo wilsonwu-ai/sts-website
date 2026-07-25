@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Steady Tire Supply — Wholesale Wheel Weights, TPMS Valves & Lug Nuts</title>
+<meta name="description" content="Wholesale wheel accessories for the tire trade: clip-on and adhesive wheel weights, TPMS sensors, TR-series tire valves and lug nuts. 370 part numbers shipped from Peachtree City, Georgia.">
+<meta name="theme-color" content="#0A0B0D">
+<link rel="icon" href="../../../../public/brand/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,700&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+
+/* ============================================================
+   STEADY TIRE SUPPLY — "SPEC PLATE" design system
+   Direction: OPENDESIGN
+   ============================================================ */
+
+/* ---------- 1. TOKENS ---------- */
+:root{
+  /* Brand red, sampled from steady-wordmark.png + sts-badge.png */
+  --red-400:#FF6B52;
+  --red-500:#F0503C;
+  --red-600:#C91E1E;   /* brand core */
+  --red-700:#A3141A;   /* red text on white = 7.86:1 AAA */
+  --red-900:#4A0C0C;
+
+  /* Neutral "anodized" ramp */
+  --ink-950:#0A0B0D;
+  --ink-900:#101216;
+  --ink-850:#16181D;
+  --ink-800:#1D2026;
+  --ink-700:#272B33;
+  --ink-600:#363B45;
+  --ink-500:#4A505B;
+  --steel-500:#5A626F;
+  --steel-450:#767E8B;
+  --steel-400:#98A0AD;
+  --steel-300:#C2C8D2;
+  --steel-200:#D8DDE4;
+  --paper-3:#E7E9ED;
+  --paper-2:#F5F6F8;
+  --paper:#FFFFFF;
+  --body-ink:#1A1D23;
+  --muted-ink:#585F6B;
+
+  /* Material coding — always paired with symbol + hatch, never colour alone */
+  --pb:#4A505B; --pb-dk:#8D949F;
+  --zn:#3C5675; --zn-dk:#8FA6C4;
+  --fe:#6B4E2E; --fe-dk:#C2A07A;
+  --ok:#1B7A47; --ok-dk:#5BC98B;
+
+  /* Semantic — LIGHT surface (the "workbench") is the default */
+  --surface:var(--paper);
+  --surface-2:var(--paper-2);
+  --surface-3:var(--paper-3);
+  --text:var(--body-ink);
+  --text-muted:var(--muted-ink);
+  --text-loud:var(--ink-950);
+  --line:#DCE0E6;
+  --line-strong:#BCC3CD;
+  --field-line:#767E8B;
+  --accent:var(--red-600);
+  --accent-text:var(--red-700);
+  --on-accent:#FFFFFF;
+  --focus:var(--red-700);
+  --mat-pb:var(--pb); --mat-zn:var(--zn); --mat-fe:var(--fe); --ok-c:var(--ok);
+
+  /* Type */
+  --f-display:"Barlow Condensed","Arial Narrow",Helvetica,sans-serif;
+  --f-body:"Barlow","Helvetica Neue",Arial,sans-serif;
+  --f-mono:"JetBrains Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace;
+
+  --fs-2xs:0.6875rem; --fs-xs:0.75rem;  --fs-sm:0.8125rem; --fs-base:1rem;
+  --fs-lg:1.125rem;   --fs-xl:1.375rem; --fs-2xl:1.75rem;  --fs-3xl:2.25rem;
+  --fs-4xl:3rem;      --fs-5xl:4rem;
+
+  /* 4px spacing rhythm, density 8 */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px;
+  --s7:32px; --s8:40px; --s9:48px; --s10:64px; --s11:80px; --s12:104px;
+
+  --r-sm:2px; --r:3px; --r-lg:4px;      /* machined, near-square. No pill blobs. */
+  --shadow-1:0 1px 2px rgba(10,11,13,.06),0 1px 1px rgba(10,11,13,.04);
+  --shadow-2:0 4px 12px rgba(10,11,13,.08),0 1px 3px rgba(10,11,13,.06);
+  --shadow-3:0 12px 32px rgba(10,11,13,.14),0 2px 8px rgba(10,11,13,.08);
+
+  --ease:cubic-bezier(.2,.7,.3,1);
+  --dur:170ms;
+
+  --maxw:1360px;
+  --z-nav:100; --z-sheet:800; --z-skip:900;
+}
+
+/* Dark scope — brand / showroom surfaces opt in. Tokens flip locally. */
+.on-dark{
+  --surface:var(--ink-950);
+  --surface-2:var(--ink-900);
+  --surface-3:var(--ink-800);
+  --text:#EDEFF3;
+  --text-muted:var(--steel-400);
+  --text-loud:#FFFFFF;
+  --line:var(--ink-700);
+  --line-strong:var(--ink-600);
+  --field-line:var(--steel-500);
+  --accent:var(--red-600);
+  --accent-text:var(--red-500);
+  --focus:#FFB020;
+  --mat-pb:var(--pb-dk); --mat-zn:var(--zn-dk); --mat-fe:var(--fe-dk); --ok-c:var(--ok-dk);
+  color-scheme:dark;
+}
+
+/* ---------- 2. RESET / BASE ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--paper-2); color:var(--body-ink);
+  font-family:var(--f-body); font-size:var(--fs-base); line-height:1.55;
+  font-weight:400; -webkit-font-smoothing:antialiased;
+  font-variant-numeric:tabular-nums;
+}
+img{max-width:100%; display:block; height:auto}
+svg{display:block}
+h1,h2,h3,h4,h5{margin:0; font-family:var(--f-display); font-weight:700; line-height:1.04; letter-spacing:-.005em}
+p{margin:0}
+ul,ol{margin:0; padding:0; list-style:none}
+a{color:inherit; text-decoration:none}
+button,input,select,textarea{font:inherit; color:inherit}
+table{border-collapse:collapse; width:100%}
+:target{scroll-margin-top:96px}
+
+/* Focus — double ring so it reads on any surface (WCAG 2.4.7 / 1.4.11) */
+:focus{outline:none}
+:focus-visible{
+  outline:none;
+  box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--focus);
+  border-radius:var(--r);
+  position:relative; z-index:5;
+}
+.skip{
+  position:absolute; left:var(--s4); top:-100px; z-index:var(--z-skip);
+  background:var(--red-600); color:#fff; padding:12px 20px; font-weight:700;
+  font-family:var(--f-display); text-transform:uppercase; letter-spacing:.06em;
+  transition:top var(--dur) var(--ease);
+}
+.skip:focus{top:var(--s4)}
+
+/* ---------- 3. LAYOUT ---------- */
+.wrap{width:100%; max-width:var(--maxw); margin-inline:auto; padding-inline:var(--s5)}
+@media(min-width:900px){ .wrap{padding-inline:var(--s7)} }
+.section{padding-block:var(--s10)}
+@media(min-width:900px){ .section{padding-block:var(--s12)} }
+.section--tight{padding-block:var(--s9)}
+.on-dark{background:var(--surface); color:var(--text)}
+.bg-2{background:var(--paper-2)}
+.bg-w{background:var(--paper)}
+
+/* Engineering hairline — a repeating tick rule used as a section divider */
+.rule{
+  height:8px; width:100%;
+  background-image:repeating-linear-gradient(90deg,var(--line-strong) 0 1px,transparent 1px 12px);
+  opacity:.55;
+}
+
+/* ---------- 4. TYPE UTILITIES ---------- */
+.eyebrow{
+  font-family:var(--f-display); font-weight:700; font-size:var(--fs-xs);
+  text-transform:uppercase; letter-spacing:.16em; color:var(--accent-text);
+  display:flex; align-items:center; gap:var(--s2);
+}
+.eyebrow::before{content:""; width:22px; height:2px; background:var(--accent); flex:none}
+.eyebrow--plain::before{display:none}
+.h1{font-size:clamp(2.5rem,8.5vw,var(--fs-5xl)); text-transform:uppercase; letter-spacing:-.015em; line-height:.92}
+.h2{font-size:clamp(1.875rem,4.6vw,var(--fs-3xl)); text-transform:uppercase; letter-spacing:-.008em}
+.h3{font-size:var(--fs-xl); text-transform:uppercase; letter-spacing:.005em}
+.h4{font-size:var(--fs-lg)}
+.lede{font-size:var(--fs-lg); color:var(--text-muted); max-width:62ch; line-height:1.5}
+.small{font-size:var(--fs-sm); color:var(--text-muted)}
+.mono{font-family:var(--f-mono); font-variant-numeric:tabular-nums}
+.lbl{
+  font-family:var(--f-display); font-weight:600; font-size:var(--fs-xs);
+  text-transform:uppercase; letter-spacing:.12em; color:var(--text-muted);
+}
+.measure{max-width:66ch}
+.skew{font-style:italic}
+
+/* ---------- 5. BUTTONS ---------- */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:var(--s2);
+  min-height:48px; padding:0 var(--s6);
+  font-family:var(--f-display); font-weight:700; font-size:var(--fs-base);
+  text-transform:uppercase; letter-spacing:.07em;
+  border:1px solid transparent; border-radius:var(--r); cursor:pointer;
+  background:var(--red-600); color:#fff;
+  transition:background var(--dur) var(--ease),transform var(--dur) var(--ease),border-color var(--dur) var(--ease),color var(--dur) var(--ease);
+  text-align:center;
+}
+.btn:hover{background:var(--red-700)}
+.btn:active{transform:translateY(1px)}
+.btn--ghost{background:transparent; color:var(--text); border-color:var(--line-strong)}
+.btn--ghost:hover{background:var(--surface-3); border-color:var(--text-muted); color:var(--text-loud)}
+.btn--sm{min-height:38px; padding:0 var(--s4); font-size:var(--fs-sm)}
+.btn--block{width:100%}
+.btn[disabled],.btn[aria-disabled="true"]{opacity:.45; cursor:not-allowed; pointer-events:none}
+.link-arrow{
+  display:inline-flex; align-items:center; gap:var(--s2); font-family:var(--f-display);
+  font-weight:700; text-transform:uppercase; letter-spacing:.08em; font-size:var(--fs-sm);
+  color:var(--accent-text); border-bottom:2px solid currentColor; padding-bottom:2px;
+  transition:gap var(--dur) var(--ease);
+}
+.link-arrow:hover{gap:var(--s3)}
+
+/* ---------- 6. FIELDS ---------- */
+.field{display:flex; flex-direction:column; gap:6px}
+.input,.select{
+  min-height:48px; width:100%; padding:0 var(--s4);
+  background:var(--surface); color:var(--text);
+  border:1px solid var(--field-line); border-radius:var(--r);
+  font-size:16px; /* prevents iOS zoom */
+  transition:border-color var(--dur) var(--ease),box-shadow var(--dur) var(--ease);
+}
+.input::placeholder{color:var(--text-muted); opacity:1}
+.input:hover,.select:hover{border-color:var(--text-muted)}
+.help{font-size:var(--fs-sm); color:var(--text-muted)}
+
+/* ---------- 7. SPEC PLATE (the atomic unit) ---------- */
+.plate{
+  position:relative; display:flex; flex-direction:column;
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg);
+  overflow:hidden; transition:border-color var(--dur) var(--ease),box-shadow var(--dur) var(--ease),transform var(--dur) var(--ease);
+}
+a.plate:hover,.plate--hover:hover{border-color:var(--line-strong); box-shadow:var(--shadow-2); transform:translateY(-2px)}
+a.plate:hover .plate__art{background-position:0 0,center}
+.plate__art{
+  position:relative; aspect-ratio:16/10; display:grid; place-items:center;
+  background:
+    linear-gradient(180deg,rgba(10,11,13,.03),transparent 60%),
+    var(--surface-2);
+  border-bottom:1px solid var(--line);
+  overflow:hidden;
+}
+.on-dark .plate__art{background:linear-gradient(180deg,rgba(255,255,255,.04),transparent 60%),var(--ink-900)}
+/* graph-paper substrate — stands in for photography without pretending to be it */
+.plate__art::before{
+  content:""; position:absolute; inset:0; pointer-events:none; opacity:.5;
+  background-image:
+    linear-gradient(var(--line) 1px,transparent 1px),
+    linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:16px 16px;
+  -webkit-mask-image:radial-gradient(ellipse at center,#000 20%,transparent 78%);
+  mask-image:radial-gradient(ellipse at center,#000 20%,transparent 78%);
+}
+.plate__art svg{position:relative; width:78%; max-width:210px; height:auto}
+.plate__body{padding:var(--s4); display:flex; flex-direction:column; gap:var(--s2); flex:1}
+.plate__name{font-family:var(--f-display); font-weight:700; font-size:var(--fs-lg); line-height:1.12; text-transform:uppercase; color:var(--text-loud)}
+.plate__sku{font-family:var(--f-mono); font-size:var(--fs-xs); color:var(--text-muted); letter-spacing:.02em}
+.plate__foot{margin-top:auto; padding-top:var(--s3); display:flex; align-items:flex-end; justify-content:space-between; gap:var(--s3); border-top:1px solid var(--line)}
+
+/* Empty photo slot: an explicit, honest placeholder */
+.photo-slot{
+  position:absolute; right:8px; bottom:8px; z-index:2;
+  font-family:var(--f-mono); font-size:9px; letter-spacing:.08em; text-transform:uppercase;
+  color:var(--text-muted); border:1px dashed var(--line-strong); border-radius:2px;
+  padding:2px 5px; background:var(--surface); opacity:.8;
+}
+
+/* ---------- 8. MATERIAL STAMP (symbol + hatch + tone = triple-encoded) ---------- */
+.stamp{
+  display:inline-flex; align-items:center; gap:6px; flex:none;
+  font-family:var(--f-mono); font-weight:700; font-size:var(--fs-2xs);
+  letter-spacing:.08em; text-transform:uppercase;
+  padding:3px 7px 3px 4px; border-radius:2px;
+  border:1px solid currentColor; line-height:1;
+}
+.stamp__sym{
+  width:16px; height:16px; display:grid; place-items:center; flex:none;
+  border:1px solid currentColor; border-radius:1px; font-size:9px; font-weight:700;
+}
+.stamp--pb{color:var(--mat-pb)}
+.stamp--zn{color:var(--mat-zn)}
+.stamp--fe{color:var(--mat-fe)}
+.stamp--pb .stamp__sym{background:currentColor; color:var(--surface)}
+.stamp--zn .stamp__sym{background:repeating-linear-gradient(45deg,currentColor 0 2px,transparent 2px 4px)}
+.stamp--fe .stamp__sym{background:repeating-linear-gradient(45deg,currentColor 0 1px,transparent 1px 4px),repeating-linear-gradient(-45deg,currentColor 0 1px,transparent 1px 4px)}
+
+/* ---------- 9. CHIPS / TAGS ---------- */
+.chip{
+  display:inline-flex; align-items:center; gap:5px;
+  font-family:var(--f-display); font-weight:600; font-size:var(--fs-xs);
+  text-transform:uppercase; letter-spacing:.08em;
+  padding:4px 8px; border:1px solid var(--line-strong); border-radius:2px;
+  color:var(--text-muted); background:var(--surface); white-space:nowrap;
+}
+.chip--accent{color:var(--accent-text); border-color:currentColor}
+.chip--solid{background:var(--ink-950); color:#fff; border-color:var(--ink-950)}
+.on-dark .chip--solid{background:#fff; color:var(--ink-950); border-color:#fff}
+
+/* ---------- 10. PRICE ---------- */
+.price{display:flex; flex-direction:column; align-items:flex-end; line-height:1}
+.price__val{font-family:var(--f-mono); font-weight:700; font-size:var(--fs-xl); color:var(--text-loud); letter-spacing:-.02em}
+.price__unit{font-family:var(--f-display); font-size:var(--fs-2xs); text-transform:uppercase; letter-spacing:.1em; color:var(--text-muted); margin-top:3px}
+
+/* Trade lock — wholesale figures are NEVER shipped to a guest browser */
+.trade-lock{
+  display:flex; align-items:center; gap:var(--s2);
+  border:1px dashed var(--line-strong); border-radius:var(--r);
+  padding:var(--s2) var(--s3); background:var(--surface-2);
+}
+.trade-lock__mask{
+  font-family:var(--f-mono); font-weight:700; font-size:var(--fs-lg);
+  color:var(--text-muted); letter-spacing:.06em; user-select:none;
+}
+.trade-lock__mask span{
+  display:inline-block; width:.62em; height:.86em; background:currentColor;
+  opacity:.28; border-radius:1px; vertical-align:-.06em; margin-inline:1px;
+}
+
+/* ---------- 11. GRID ---------- */
+.grid{display:grid; gap:var(--s4)}
+@media(min-width:600px){ .g-sm-2{grid-template-columns:repeat(2,1fr)} }
+@media(min-width:900px){ .g-md-3{grid-template-columns:repeat(3,1fr)} .g-md-2{grid-template-columns:repeat(2,1fr)} }
+@media(min-width:1100px){ .g-lg-4{grid-template-columns:repeat(4,1fr)} }
+
+/* ---------- 12. HEADER ---------- */
+.util{background:var(--ink-950); color:var(--steel-300); font-size:var(--fs-sm); border-bottom:1px solid var(--ink-800)}
+.util__in{display:flex; align-items:center; justify-content:space-between; gap:var(--s4); min-height:38px; flex-wrap:wrap}
+.util a{color:var(--steel-300); text-decoration:none}
+.util a:hover{color:#fff}
+.util__loc{display:flex; align-items:center; gap:var(--s2); min-width:0}
+.util__loc svg{flex:none}
+.util__right{display:flex; align-items:center; gap:var(--s4)}
+.util__phone{font-family:var(--f-mono); font-weight:700; color:#fff !important; white-space:nowrap}
+
+.hdr{position:sticky; top:0; z-index:var(--z-nav); background:var(--ink-900); border-bottom:1px solid var(--ink-700)}
+.hdr__in{display:flex; align-items:center; gap:var(--s4); min-height:68px}
+.hdr__logo{flex:none; display:flex; align-items:center}
+.hdr__logo img{height:36px; width:auto}
+@media(min-width:900px){ .hdr__logo img{height:42px} }
+.hdr__nav{display:none}
+@media(min-width:1100px){
+  .hdr__nav{display:flex; align-items:center; gap:var(--s5); margin-left:var(--s3)}
+}
+.hdr__nav a{
+  font-family:var(--f-display); font-weight:600; font-size:var(--fs-sm); text-transform:uppercase;
+  letter-spacing:.1em; color:var(--steel-300); padding:6px 0; border-bottom:2px solid transparent;
+  transition:color var(--dur) var(--ease),border-color var(--dur) var(--ease); white-space:nowrap;
+}
+.hdr__nav a:hover{color:#fff; border-bottom-color:var(--red-600)}
+.hdr__nav a[aria-current="page"]{color:#fff; border-bottom-color:var(--red-600)}
+.hdr__search{flex:1; min-width:0; display:none}
+@media(min-width:760px){ .hdr__search{display:block; max-width:340px; margin-left:auto} }
+.hdr__acts{margin-left:auto; display:flex; align-items:center; gap:var(--s2)}
+@media(min-width:760px){ .hdr__acts{margin-left:0} }
+.icon-btn{
+  width:44px; height:44px; display:grid; place-items:center; flex:none;
+  background:transparent; border:1px solid var(--ink-700); border-radius:var(--r);
+  color:var(--steel-300); cursor:pointer;
+  transition:background var(--dur) var(--ease),color var(--dur) var(--ease),border-color var(--dur) var(--ease);
+}
+.icon-btn:hover{background:var(--ink-800); color:#fff; border-color:var(--ink-600)}
+@media(min-width:1100px){ .icon-btn--menu{display:none} }
+.search{position:relative; display:flex}
+.search input{
+  width:100%; min-height:44px; padding:0 var(--s3) 0 40px;
+  background:var(--ink-950); border:1px solid var(--ink-700); border-radius:var(--r);
+  color:#fff; font-size:16px; font-family:var(--f-mono); letter-spacing:.02em;
+}
+.search input::placeholder{color:var(--steel-500); font-family:var(--f-body); letter-spacing:0}
+.search input:hover{border-color:var(--ink-600)}
+.search svg{position:absolute; left:12px; top:50%; transform:translateY(-50%); color:var(--steel-450); pointer-events:none}
+
+/* mobile nav */
+.mnav{display:none; border-top:1px solid var(--ink-700); background:var(--ink-900); padding:var(--s3) 0 var(--s5)}
+.mnav.is-open{display:block}
+@media(min-width:1100px){ .mnav,.mnav.is-open{display:none} }
+.mnav a{
+  display:flex; align-items:center; justify-content:space-between; min-height:52px;
+  font-family:var(--f-display); font-weight:600; text-transform:uppercase; letter-spacing:.08em;
+  color:var(--steel-300); border-bottom:1px solid var(--ink-800);
+}
+.mnav a:hover{color:#fff}
+.mnav .search{margin-bottom:var(--s3)}
+@media(min-width:760px){ .mnav .search{display:none} }
+
+/* ---------- 13. FOOTER ---------- */
+.ftr{background:var(--ink-950); color:var(--steel-300); padding-block:var(--s10) var(--s7)}
+.ftr h3{color:#fff; font-size:var(--fs-sm); text-transform:uppercase; letter-spacing:.14em; margin-bottom:var(--s4)}
+.ftr a{color:var(--steel-300)}
+.ftr a:hover{color:#fff; text-decoration:underline; text-underline-offset:3px}
+.ftr__grid{display:grid; gap:var(--s8); grid-template-columns:1fr}
+@media(min-width:700px){ .ftr__grid{grid-template-columns:repeat(2,1fr)} }
+@media(min-width:1000px){ .ftr__grid{grid-template-columns:1.4fr 1fr 1fr 1fr} }
+.ftr li{margin-bottom:10px}
+.ftr__logo img{height:44px; margin-bottom:var(--s4)}
+.ftr__btm{
+  margin-top:var(--s9); padding-top:var(--s5); border-top:1px solid var(--ink-800);
+  display:flex; flex-wrap:wrap; gap:var(--s3) var(--s6); justify-content:space-between;
+  font-size:var(--fs-sm); color:var(--steel-450);
+}
+
+/* ---------- 14. MOTION ---------- */
+.reveal{opacity:0; transform:translateY(14px)}
+.reveal.is-in{opacity:1; transform:none; transition:opacity 420ms var(--ease),transform 420ms var(--ease)}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; scroll-behavior:auto !important}
+  .reveal{opacity:1; transform:none}
+}
+
+/* ---------- 15. TABLE (matrix + specs) ---------- */
+.tbl{font-size:var(--fs-sm)}
+.tbl th,.tbl td{text-align:left; padding:10px var(--s3); border-bottom:1px solid var(--line)}
+.tbl thead th{
+  font-family:var(--f-display); font-weight:700; font-size:var(--fs-2xs); text-transform:uppercase;
+  letter-spacing:.12em; color:var(--text-muted); background:var(--surface-2);
+  border-bottom:1px solid var(--line-strong); white-space:nowrap; position:sticky; top:0; z-index:2;
+}
+.tbl td.num,.tbl th.num{text-align:right; font-family:var(--f-mono); font-variant-numeric:tabular-nums}
+.tbl tbody tr:hover{background:var(--surface-2)}
+.tbl tbody tr:last-child td{border-bottom:none}
+.scroll-x{overflow-x:auto; -webkit-overflow-scrolling:touch}
+
+/* ---------- 16. MISC ---------- */
+.vh{position:absolute!important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0}
+.stat__n{font-family:var(--f-display); font-weight:700; font-size:clamp(2rem,5vw,3rem); line-height:1; color:var(--text-loud); letter-spacing:-.02em}
+.stat__l{font-size:var(--fs-sm); color:var(--text-muted); margin-top:6px; max-width:24ch}
+.qty{display:inline-flex; align-items:stretch; border:1px solid var(--field-line); border-radius:var(--r); overflow:hidden; background:var(--surface)}
+.qty button{
+  width:42px; min-height:44px; background:var(--surface-2); border:none; cursor:pointer;
+  color:var(--text); font-size:18px; font-weight:700; line-height:1;
+  transition:background var(--dur) var(--ease);
+}
+.qty button:hover{background:var(--surface-3)}
+.qty input{
+  width:56px; min-height:44px; border:none; border-inline:1px solid var(--line); text-align:center;
+  background:var(--surface); font-family:var(--f-mono); font-weight:700; font-size:15px; color:var(--text);
+  -moz-appearance:textfield;
+}
+.qty input::-webkit-outer-spin-button,.qty input::-webkit-inner-spin-button{-webkit-appearance:none; margin:0}
+.note{
+  display:flex; gap:var(--s3); padding:var(--s4);
+  background:var(--surface-2); border:1px solid var(--line); border-left:3px solid var(--accent);
+  border-radius:var(--r); font-size:var(--fs-sm); color:var(--text-muted);
+}
+.note svg{flex:none; color:var(--accent-text); margin-top:2px}
+.note strong{color:var(--text-loud)}
+
+
+/* ---------- 17. TECHNICAL DRAWINGS ---------- */
+.dwg{color:var(--text-muted)}
+.dwg--pb{color:var(--mat-pb)}
+.dwg--zn{color:var(--mat-zn)}
+.dwg--fe{color:var(--mat-fe)}
+.dwg__clip{stroke:var(--accent-text)}
+.on-dark .dwg__clip{stroke:var(--red-500)}
+/* Keep the 200x130 viewBox near 1:1 so stroke weights and drawn labels
+   stay at their intended optical size instead of scaling up with the container. */
+.hero__art .dwg{max-width:340px; margin-inline:auto}
+.fig__main .dwg{max-width:400px; margin-inline:auto}
+
+/* trade preview state */
+.trade-on .trade-lock{border-style:solid; border-color:var(--ok-c); background:transparent}
+.trade-on .trade-lock__mask span{background:var(--ok-c); opacity:.5; animation:pulse 1.6s var(--ease) infinite}
+@keyframes pulse{0%,100%{opacity:.5}50%{opacity:.24}}
+.trade-on [data-guest-only]{display:none}
+[data-trade-only]{display:none}
+.trade-on [data-trade-only]{display:revert}
+
+/* ---------- HOME ---------- */
+.hero{position:relative; overflow:hidden; padding-block:var(--s10) var(--s11)}
+@media(min-width:900px){ .hero{padding-block:var(--s12)} }
+/* carbon-weave substrate, generated in CSS — echoes the printed catalog cover */
+.hero::before{
+  content:""; position:absolute; inset:0; pointer-events:none; opacity:.5;
+  background-image:
+    repeating-linear-gradient(45deg,rgba(255,255,255,.028) 0 2px,transparent 2px 5px),
+    repeating-linear-gradient(-45deg,rgba(255,255,255,.028) 0 2px,transparent 2px 5px);
+  background-size:8px 8px;
+}
+.hero::after{
+  content:""; position:absolute; top:-30%; right:-14%; width:70%; height:150%; pointer-events:none;
+  background:radial-gradient(ellipse at center,rgba(201,30,30,.20),transparent 62%);
+}
+.hero__in{position:relative; z-index:1; display:grid; gap:var(--s9); align-items:center}
+@media(min-width:1000px){ .hero__in{grid-template-columns:1.08fr .92fr; gap:var(--s10)} }
+.hero h1 .accent{color:var(--red-500); display:block}
+.hero__sub{margin-top:var(--s5); max-width:52ch; color:var(--steel-300); font-size:var(--fs-lg); line-height:1.5}
+.hero__cta{margin-top:var(--s7); display:flex; flex-wrap:wrap; gap:var(--s3)}
+
+/* Part-number lane — the buyer arrives already knowing the number */
+.pn{margin-top:var(--s8); background:rgba(255,255,255,.035); border:1px solid var(--ink-700);
+    border-radius:var(--r-lg); padding:var(--s5)}
+.pn__row{display:flex; flex-direction:column; gap:var(--s3); margin-top:var(--s3)}
+@media(min-width:560px){ .pn__row{flex-direction:row} .pn__row .search{flex:1} }
+.pn__eg{display:flex; flex-wrap:wrap; gap:var(--s2); margin-top:var(--s3); align-items:center}
+.pn__eg button{
+  font-family:var(--f-mono); font-size:var(--fs-xs); background:transparent; cursor:pointer;
+  border:1px solid var(--ink-600); color:var(--steel-300); border-radius:2px; padding:4px 7px;
+  transition:border-color var(--dur) var(--ease),color var(--dur) var(--ease);
+}
+.pn__eg button:hover{border-color:var(--red-500); color:#fff}
+
+/* Hero drawing card */
+.hero__art{
+  position:relative; border:1px solid var(--ink-700); border-radius:var(--r-lg);
+  background:linear-gradient(180deg,var(--ink-900),var(--ink-950)); padding:var(--s6);
+  box-shadow:var(--shadow-3);
+}
+.hero__art::before{
+  content:""; position:absolute; inset:0; border-radius:var(--r-lg); pointer-events:none; opacity:.5;
+  background-image:linear-gradient(var(--ink-800) 1px,transparent 1px),linear-gradient(90deg,var(--ink-800) 1px,transparent 1px);
+  background-size:20px 20px;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 45%,#000 25%,transparent 80%);
+  mask-image:radial-gradient(ellipse at 50% 45%,#000 25%,transparent 80%);
+}
+/* keep the 200x130 viewBox near its intended optical size */
+.hero__art .dwg{position:relative; width:100%; max-width:330px; margin-inline:auto}
+.hero__cap{position:relative; display:flex; justify-content:space-between; gap:var(--s3);
+  border-top:1px solid var(--ink-700); margin-top:var(--s4); padding-top:var(--s3)}
+
+/* proof strip */
+.proof{border-block:1px solid var(--ink-800); background:var(--ink-900)}
+.proof ul{display:grid; grid-template-columns:repeat(2,1fr)}
+@media(min-width:900px){ .proof ul{grid-template-columns:repeat(4,1fr)} }
+.proof li{padding:var(--s5) var(--s4); border-right:1px solid var(--ink-800); border-bottom:1px solid var(--ink-800)}
+@media(min-width:900px){ .proof li{border-bottom:none} .proof li:last-child{border-right:none} }
+.proof li:nth-child(2n){border-right:none}
+@media(min-width:900px){ .proof li:nth-child(2n){border-right:1px solid var(--ink-800)} }
+
+/* section header */
+.shead{display:flex; flex-wrap:wrap; gap:var(--s4); align-items:flex-end; justify-content:space-between; margin-bottom:var(--s7)}
+.shead>div{max-width:58ch}
+.shead .h2{margin-top:var(--s3)}
+
+/* category plate */
+.cat__meta{display:flex; align-items:center; gap:var(--s2); flex-wrap:wrap}
+.cat__blurb{font-size:var(--fs-sm); color:var(--text-muted); line-height:1.45}
+
+/* PROFILE SELECTOR — signature module */
+.psel{display:grid; gap:var(--s6)}
+@media(min-width:900px){ .psel{grid-template-columns:300px 1fr; gap:var(--s8)} }
+.psel__list{display:grid; grid-template-columns:repeat(2,1fr); gap:var(--s2); align-content:start}
+@media(min-width:900px){ .psel__list{grid-template-columns:1fr} }
+.psel__btn{
+  display:flex; align-items:center; gap:var(--s3); width:100%; text-align:left; cursor:pointer;
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--r); padding:var(--s3);
+  min-height:60px; transition:border-color var(--dur) var(--ease),background var(--dur) var(--ease);
+}
+.psel__btn:hover{border-color:var(--line-strong); background:var(--surface-2)}
+.psel__btn[aria-selected="true"]{border-color:var(--accent); background:var(--surface); box-shadow:inset 3px 0 0 var(--accent)}
+.psel__code{
+  font-family:var(--f-display); font-weight:700; font-size:var(--fs-lg); letter-spacing:.02em;
+  color:var(--text-loud); flex:none; min-width:38px;
+}
+.psel__btn[aria-selected="true"] .psel__code{color:var(--accent-text)}
+.psel__n{font-size:var(--fs-xs); color:var(--text-muted); font-family:var(--f-mono)}
+.psel__panel{
+  border:1px solid var(--line); border-radius:var(--r-lg); background:var(--surface);
+  display:grid; gap:0; overflow:hidden;
+}
+/* display:grid would otherwise beat the UA [hidden] rule and show every panel */
+.psel__panel[hidden]{display:none}
+@media(min-width:620px){ .psel__panel{grid-template-columns:1fr 1fr} }
+.psel__fig{
+  position:relative; background:var(--surface-2); border-bottom:1px solid var(--line);
+  display:grid; place-items:center; padding:var(--s5); min-height:230px;
+}
+@media(min-width:620px){ .psel__fig{border-bottom:none; border-right:1px solid var(--line)} }
+.psel__fig::before{
+  content:""; position:absolute; inset:0; opacity:.55; pointer-events:none;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:18px 18px;
+  -webkit-mask-image:radial-gradient(ellipse at center,#000 25%,transparent 82%);
+  mask-image:radial-gradient(ellipse at center,#000 25%,transparent 82%);
+}
+.psel__fig .dwg{position:relative; width:100%; max-width:300px}
+.psel__txt{padding:var(--s6); display:flex; flex-direction:column; gap:var(--s3)}
+.psel__txt dl{display:grid; grid-template-columns:auto 1fr; gap:6px var(--s4); font-size:var(--fs-sm); margin:0}
+.psel__txt dt{font-family:var(--f-display); font-weight:600; text-transform:uppercase; letter-spacing:.1em; font-size:var(--fs-2xs); color:var(--text-muted); align-self:center}
+.psel__txt dd{margin:0; font-family:var(--f-mono); font-size:var(--fs-sm); color:var(--text-loud)}
+
+/* trade / pricing */
+.tiers{display:grid; gap:var(--s4)}
+@media(min-width:800px){ .tiers{grid-template-columns:1fr 1fr} }
+.tier{border:1px solid var(--line); border-radius:var(--r-lg); padding:var(--s6); background:var(--surface); display:flex; flex-direction:column; gap:var(--s4)}
+.tier--trade{border-color:var(--accent); box-shadow:0 0 0 1px var(--accent) inset; position:relative}
+.tier__flag{position:absolute; top:-1px; right:var(--s5); background:var(--accent); color:#fff; font-family:var(--f-display);
+  font-weight:700; font-size:var(--fs-2xs); text-transform:uppercase; letter-spacing:.12em; padding:4px 10px; border-radius:0 0 var(--r) var(--r)}
+.tier ul{display:flex; flex-direction:column; gap:var(--s2); font-size:var(--fs-sm)}
+.tier li{display:flex; gap:var(--s2); align-items:flex-start}
+.tier li svg{flex:none; color:var(--ok-c); margin-top:3px}
+.tier--muted li svg{color:var(--text-muted)}
+
+/* quick order */
+.qo{display:grid; gap:var(--s5)}
+@media(min-width:900px){ .qo{grid-template-columns:1.1fr .9fr; gap:var(--s9); align-items:start} }
+.qo__tbl input{
+  width:100%; min-height:44px; background:transparent; border:1px solid var(--field-line);
+  border-radius:var(--r); padding:0 var(--s3); font-family:var(--f-mono); font-size:15px; color:var(--text);
+}
+.qo__tbl td{padding:6px 4px; border:none}
+.qo__tbl th{padding:0 4px 8px; border:none; background:transparent; position:static}
+
+/* fulfilment */
+.ff{display:grid; gap:var(--s5)}
+@media(min-width:700px){ .ff{grid-template-columns:repeat(3,1fr)} }
+.ff__i{display:flex; flex-direction:column; gap:var(--s3); padding:var(--s5); border:1px solid var(--line); border-radius:var(--r-lg); background:var(--surface)}
+.ff__i svg{color:var(--accent-text)}
+
+.badge-row{display:flex; align-items:center; gap:var(--s4); flex-wrap:wrap}
+.badge-row img{height:52px; width:auto}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+
+<div class="util">
+  <div class="wrap util__in">
+    <span class="util__loc"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0116 0z"/><circle cx="12" cy="10" r="3"/></svg><span>US warehouse &middot; 465 Hwy 74 South, Peachtree City, GA 30269</span></span>
+    <span class="util__right">
+      <a class="util__phone" href="tel:+14046957300"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .3 1.9.6 2.8a2 2 0 01-.5 2.1L8.1 9.9a16 16 0 006 6l1.3-1.1a2 2 0 012.1-.5c.9.3 1.8.5 2.8.6a2 2 0 011.7 2z"/></svg> 1-404-695-7300</a>
+      <a href="#trade">Trade sign-in</a>
+    </span>
+  </div>
+</div>
+
+<header class="hdr">
+  <div class="wrap hdr__in">
+    <a class="hdr__logo" href="home.html" aria-label="Steady Tire Supply — home">
+      <img src="../../../../public/brand/steady-wordmark.png" alt="Steady Tire Supply" width="1032" height="302">
+    </a>
+    <nav class="hdr__nav" aria-label="Product categories"><a href="catalog.html">Clip-On Weights</a><a href="#adhesive">Adhesive Weights</a><a href="#tpms">TPMS &amp; Valves</a><a href="#lugnuts">Lug Nuts</a><a href="#trade">Trade Account</a></nav>
+    <div class="hdr__search"><form class="search" role="search" action="#" onsubmit="return false">
+<label class="vh" for="hsearch">Search by part number or product</label>
+<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+<input id="hsearch" type="search" name="q" placeholder="Search part number, e.g. AWc-100-Pb" autocomplete="off" spellcheck="false">
+</form></div>
+    <div class="hdr__acts">
+      <a class="icon-btn" href="#trade" aria-label="Trade account sign-in"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></a>
+      <button class="icon-btn icon-btn--menu" type="button" data-menu aria-expanded="false"
+              aria-controls="mnav" aria-label="Open menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+  <div class="wrap"><nav class="mnav" id="mnav" aria-label="Mobile menu">
+    <form class="search" role="search" action="#" onsubmit="return false">
+<label class="vh" for="msearch">Search by part number or product</label>
+<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+<input id="msearch" type="search" name="q" placeholder="Search part number, e.g. AWc-100-Pb" autocomplete="off" spellcheck="false">
+</form>
+    <a href="catalog.html">Clip-On Weights<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a href="#adhesive">Adhesive Weights<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a href="#tpms">TPMS &amp; Valves<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a href="#lugnuts">Lug Nuts<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a href="#trade">Trade Account<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+  </nav></div>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero on-dark">
+  <div class="wrap hero__in">
+    <div>
+      <span class="eyebrow">Wholesale wheel accessories &middot; Est. 2005</span>
+      <h1 class="h1" style="margin-top:var(--s4)">Wheel weights,<br>valves and lug nuts.<span class="accent">Nothing you don't need.</span></h1>
+      <p class="hero__sub">We are not a tire supplier. We stock the 370 part numbers that go
+      <em>on</em> the wheel &mdash; clip-on and adhesive weights, TPMS and valves, lug nuts &mdash; and we ship them
+      out of Peachtree City, Georgia.</p>
+
+      <div class="pn" id="quickorder">
+        <span class="eyebrow eyebrow--plain" style="color:var(--steel-400)">Know the number? Start here</span>
+        <div class="pn__row">
+          <form class="search" role="search" action="#" onsubmit="return false">
+            <label class="vh" for="heroq">Search by part number</label>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input id="heroq" type="search" placeholder="Part number, size or profile" autocomplete="off" spellcheck="false">
+          </form>
+          <a class="btn" href="catalog.html">Browse catalog <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg></a>
+        </div>
+        <div class="pn__eg">
+          <span class="lbl" style="color:var(--steel-500)">Try</span>
+          <button type="button" data-eg="REG-100-Pb">REG-100-Pb</button><button type="button" data-eg="AW-150-Zn">AW-150-Zn</button><button type="button" data-eg="TR413">TR413</button><button type="button" data-eg="FNc-030-Fe">FNc-030-Fe</button>
+        </div>
+      </div>
+
+      <div class="hero__cta">
+        <a class="btn btn--ghost" href="#trade">Open a trade account</a>
+        <a class="btn btn--ghost" href="tel:+14046957300"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .3 1.9.6 2.8a2 2 0 01-.5 2.1L8.1 9.9a16 16 0 006 6l1.3-1.1a2 2 0 012.1-.5c.9.3 1.8.5 2.8.6a2 2 0 011.7 2z"/></svg> 1-404-695-7300</a>
+      </div>
+    </div>
+
+    <div class="hero__art reveal" data-d="2">
+      <div data-art='{"category": "clip-on-wheel-weights", "clipProfile": "AW", "material": "Lead", "sizeValue": 2.0, "sizeSystem": "imperial", "sizeLabel": "2.00 oz"}' data-dims></div>
+      <div class="hero__cap">
+        <span class="lbl" style="color:var(--steel-400)">Fig. 01 &mdash; AW profile, coated lead</span>
+        <span class="mono small">AWc-200-Pb</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROOF ============ -->
+<section class="proof on-dark" aria-label="Company facts">
+  <div class="wrap"><ul><li><div class="stat__n">20+</div><p class="stat__l">Years supplying wheel accessories to the tire trade</p></li><li><div class="stat__n">100%</div><p class="stat__l">Order fill rate on stocked part numbers</p></li><li><div class="stat__n">95%+</div><p class="stat__l">Of orders shipped within 72 hours</p></li><li><div class="stat__n">370</div><p class="stat__l">Sellable part numbers, one US warehouse</p></li></ul></div>
+</section>
+
+<!-- ============ CATEGORIES ============ -->
+<section class="section bg-2" id="catalog">
+  <div class="wrap">
+    <div class="shead">
+      <div>
+        <span class="eyebrow">The catalog</span>
+        <h2 class="h2">Four ranges. 370 part numbers.</h2>
+        <p class="lede" style="margin-top:var(--s3)">Clip-on weights are sold by the box. Valves and lug nuts are
+        priced per piece. Every listing carries its pack quantity so you are never converting in your head.</p>
+      </div>
+      <a class="link-arrow" href="catalog.html">Full catalog <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg></a>
+    </div>
+    <div class="grid g-sm-2 g-lg-4">
+      
+<a class="plate reveal" data-d="0" href="catalog.html">
+  <div class="plate__art" data-art='{"category": "clip-on-wheel-weights", "clipProfile": "Standard", "material": "Lead", "sizeValue": 1.5, "sizeSystem": "imperial", "sizeLabel": "1.50 oz", "profile": null}'><span class="photo-slot">Photo slot &middot; empty</span></div>
+  <div class="plate__body">
+    <div class="cat__meta">
+      <span class="chip chip--accent">240 SKUs</span>
+      <span class="chip">priced / box</span>
+    </div>
+    <h3 class="plate__name">Clip-On Wheel Weights</h3>
+    <p class="cat__blurb">Lead, zinc and steel clip-on weights in coated and un-coated series, across every common rim-flange profile.</p>
+    <div class="plate__foot">
+      <span class="link-arrow">Browse <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg></span>
+      <span class="price"><span class="price__val">$1.38</span><span class="price__unit">from &middot; per box</span></span>
+    </div>
+  </div>
+</a>
+<a class="plate reveal" data-d="1" href="#adhesive">
+  <div class="plate__art" data-art='{"category": "adhesive-wheel-weights", "clipProfile": null, "material": "Steel", "sizeValue": 0.25, "sizeSystem": "imperial", "sizeLabel": "0.25 oz", "profile": "Low Profile"}'><span class="photo-slot">Photo slot &middot; empty</span></div>
+  <div class="plate__body">
+    <div class="cat__meta">
+      <span class="chip chip--accent">17 SKUs</span>
+      <span class="chip">priced / box</span>
+    </div>
+    <h3 class="plate__name">Adhesive Wheel Weights</h3>
+    <p class="cat__blurb">Steel tape weights in low and standard profile, three coatings and three tape systems, by the box or the roll.</p>
+    <div class="plate__foot">
+      <span class="link-arrow">Browse <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg></span>
+      <span class="price"><span class="price__val">$10.00</span><span class="price__unit">from &middot; per box</span></span>
+    </div>
+  </div>
+</a>
+<a class="plate reveal" data-d="2" href="#tpms">
+  <div class="plate__art" data-art='{"category": "tpms-and-valves", "clipProfile": null, "material": null, "sizeValue": null, "sizeSystem": null, "sizeLabel": null, "profile": null}'><span class="photo-slot">Photo slot &middot; empty</span></div>
+  <div class="plate__body">
+    <div class="cat__meta">
+      <span class="chip chip--accent">48 SKUs</span>
+      <span class="chip">priced / piece</span>
+    </div>
+    <h3 class="plate__name">TPMS & Tire Valves</h3>
+    <p class="cat__blurb">TPMS sensors and service kits plus the full TR-series snap-in and clamp-in valve range.</p>
+    <div class="plate__foot">
+      <span class="link-arrow">Browse <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg></span>
+      <span class="price"><span class="price__val">$0.20</span><span class="price__unit">from &middot; per piece</span></span>
+    </div>
+  </div>
+</a>
+<a class="plate reveal" data-d="3" href="#lugnuts">
+  <div class="plate__art" data-art='{"category": "lug-nuts", "clipProfile": null, "material": null, "sizeValue": null, "sizeSystem": null, "sizeLabel": null, "profile": null}'><span class="photo-slot">Photo slot &middot; empty</span></div>
+  <div class="plate__body">
+    <div class="cat__meta">
+      <span class="chip chip--accent">65 SKUs</span>
+      <span class="chip">priced / piece</span>
+    </div>
+    <h3 class="plate__name">Lug Nuts</h3>
+    <p class="cat__blurb">Seventy part numbers across 16, 19, 21 and 22 mm HEX and every common thread pitch. Priced per piece.</p>
+    <div class="plate__foot">
+      <span class="link-arrow">Browse <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg></span>
+      <span class="price"><span class="price__val">$0.31</span><span class="price__unit">from &middot; per piece</span></span>
+    </div>
+  </div>
+</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROFILE SELECTOR ============ -->
+<section class="section bg-w" id="profiles">
+  <div class="wrap">
+    <div class="shead">
+      <div>
+        <span class="eyebrow">Fitment</span>
+        <h2 class="h2">Pick the clip, not the picture</h2>
+        <p class="lede" style="margin-top:var(--s3)">A clip-on weight is chosen by flange profile first, then material,
+        then size. Six profiles cover the range. Each one is drawn here to the same rim datum so you can compare the
+        clip gap and leg length directly.</p>
+      </div>
+    </div>
+    
+<div class="psel">
+  <div class="psel__list" role="tablist" aria-label="Clip profile" aria-orientation="vertical"><button class="psel__btn" role="tab" type="button" id="ptab-Standard"
+    aria-selected="true" aria-controls="ppan-Standard" tabindex="0" data-profile="Standard">
+  <span class="psel__code">Standard</span>
+  <span><span style="display:block;font-size:var(--fs-sm);font-weight:600;line-height:1.2">Conventional steel rims</span>
+  <span class="psel__n">36 SKUs</span></span>
+</button><button class="psel__btn" role="tab" type="button" id="ptab-AW"
+    aria-selected="false" aria-controls="ppan-AW" tabindex="-1" data-profile="AW">
+  <span class="psel__code">AW</span>
+  <span><span style="display:block;font-size:var(--fs-sm);font-weight:600;line-height:1.2">Alloy rims</span>
+  <span class="psel__n">48 SKUs</span></span>
+</button><button class="psel__btn" role="tab" type="button" id="ptab-IAW"
+    aria-selected="false" aria-controls="ppan-IAW" tabindex="-1" data-profile="IAW">
+  <span class="psel__code">IAW</span>
+  <span><span style="display:block;font-size:var(--fs-sm);font-weight:600;line-height:1.2">Alloy rims, deep flange</span>
+  <span class="psel__n">36 SKUs</span></span>
+</button><button class="psel__btn" role="tab" type="button" id="ptab-MC"
+    aria-selected="false" aria-controls="ppan-MC" tabindex="-1" data-profile="MC">
+  <span class="psel__code">MC</span>
+  <span><span style="display:block;font-size:var(--fs-sm);font-weight:600;line-height:1.2">Motorcycle rims</span>
+  <span class="psel__n">48 SKUs</span></span>
+</button><button class="psel__btn" role="tab" type="button" id="ptab-T"
+    aria-selected="false" aria-controls="ppan-T" tabindex="-1" data-profile="T">
+  <span class="psel__code">T</span>
+  <span><span style="display:block;font-size:var(--fs-sm);font-weight:600;line-height:1.2">T-flange rims</span>
+  <span class="psel__n">36 SKUs</span></span>
+</button><button class="psel__btn" role="tab" type="button" id="ptab-FN"
+    aria-selected="false" aria-controls="ppan-FN" tabindex="-1" data-profile="FN">
+  <span class="psel__code">FN</span>
+  <span><span style="display:block;font-size:var(--fs-sm);font-weight:600;line-height:1.2">FN-flange rims</span>
+  <span class="psel__n">36 SKUs</span></span>
+</button></div>
+  <div><div class="psel__panel" role="tabpanel" id="ppan-Standard" aria-labelledby="ptab-Standard"
+     tabindex="0" >
+  <div class="psel__fig" data-art='{"category": "clip-on-wheel-weights", "clipProfile": "Standard", "material": "Zinc", "sizeValue": 1.75, "sizeSystem": "imperial", "sizeLabel": "1.75 oz"}' data-dims><span class="photo-slot">Drawn from spec</span></div>
+  <div class="psel__txt">
+    <span class="eyebrow eyebrow--plain">Standard profile</span>
+    <h3 class="h3">Conventional steel rims</h3>
+    <p class="small" style="line-height:1.5">The default clip for conventional steel rims. Thick flange section, blunt clip radius.</p>
+    <dl>
+      <dt>Sizes</dt><dd>0.25 oz &ndash; 3.00 oz</dd>
+      <dt>Measure</dt><dd>Imperial</dd>
+      <dt>Material</dt><dd>Lead, Steel, Zinc</dd>
+      <dt>Coating</dt><dd>Un-coated</dd>
+      <dt>Pack</dt><dd>25 or 50 pcs / box</dd>
+    </dl>
+    <a class="btn btn--sm" href="catalog.html?profile=Standard" style="align-self:flex-start;margin-top:auto">
+      View 36 Standard SKUs <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg></a>
+  </div>
+</div><div class="psel__panel" role="tabpanel" id="ppan-AW" aria-labelledby="ptab-AW"
+     tabindex="0" hidden>
+  <div class="psel__fig" data-art='{"category": "clip-on-wheel-weights", "clipProfile": "AW", "material": "Zinc", "sizeValue": 0.25, "sizeSystem": "imperial", "sizeLabel": "0.25 oz"}' data-dims><span class="photo-slot">Drawn from spec</span></div>
+  <div class="psel__txt">
+    <span class="eyebrow eyebrow--plain">AW profile</span>
+    <h3 class="h3">Alloy rims</h3>
+    <p class="small" style="line-height:1.5">Shaped for the thinner flange of an alloy rim. Narrower clip gap, longer outboard leg.</p>
+    <dl>
+      <dt>Sizes</dt><dd>0.25 oz &ndash; 3.00 oz</dd>
+      <dt>Measure</dt><dd>Imperial</dd>
+      <dt>Material</dt><dd>Lead, Steel, Zinc</dd>
+      <dt>Coating</dt><dd>Coated, Un-coated</dd>
+      <dt>Pack</dt><dd>25 or 50 pcs / box</dd>
+    </dl>
+    <a class="btn btn--sm" href="catalog.html?profile=AW" style="align-self:flex-start;margin-top:auto">
+      View 48 AW SKUs <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg></a>
+  </div>
+</div><div class="psel__panel" role="tabpanel" id="ppan-IAW" aria-labelledby="ptab-IAW"
+     tabindex="0" hidden>
+  <div class="psel__fig" data-art='{"category": "clip-on-wheel-weights", "clipProfile": "IAW", "material": "Zinc", "sizeValue": 35, "sizeSystem": "metric", "sizeLabel": "35 g"}' data-dims><span class="photo-slot">Drawn from spec</span></div>
+  <div class="psel__txt">
+    <span class="eyebrow eyebrow--plain">IAW profile</span>
+    <h3 class="h3">Alloy rims, deep flange</h3>
+    <p class="small" style="line-height:1.5">For alloy rims requiring a taller flange grip. The longest leg in the range.</p>
+    <dl>
+      <dt>Sizes</dt><dd>5 g &ndash; 60 g</dd>
+      <dt>Measure</dt><dd>Metric</dd>
+      <dt>Material</dt><dd>Lead, Steel, Zinc</dd>
+      <dt>Coating</dt><dd>Coated</dd>
+      <dt>Pack</dt><dd>25 pcs / box</dd>
+    </dl>
+    <a class="btn btn--sm" href="catalog.html?profile=IAW" style="align-self:flex-start;margin-top:auto">
+      View 36 IAW SKUs <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg></a>
+  </div>
+</div><div class="psel__panel" role="tabpanel" id="ppan-MC" aria-labelledby="ptab-MC"
+     tabindex="0" hidden>
+  <div class="psel__fig" data-art='{"category": "clip-on-wheel-weights", "clipProfile": "MC", "material": "Zinc", "sizeValue": 0.25, "sizeSystem": "imperial", "sizeLabel": "0.25 oz"}' data-dims><span class="photo-slot">Drawn from spec</span></div>
+  <div class="psel__txt">
+    <span class="eyebrow eyebrow--plain">MC profile</span>
+    <h3 class="h3">Motorcycle rims</h3>
+    <p class="small" style="line-height:1.5">MC clip profile. Narrow section for motorcycle and light rim flanges.</p>
+    <dl>
+      <dt>Sizes</dt><dd>0.25 oz &ndash; 3.00 oz</dd>
+      <dt>Measure</dt><dd>Imperial</dd>
+      <dt>Material</dt><dd>Lead, Steel, Zinc</dd>
+      <dt>Coating</dt><dd>Coated, Un-coated</dd>
+      <dt>Pack</dt><dd>25 or 50 pcs / box</dd>
+    </dl>
+    <a class="btn btn--sm" href="catalog.html?profile=MC" style="align-self:flex-start;margin-top:auto">
+      View 48 MC SKUs <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg></a>
+  </div>
+</div><div class="psel__panel" role="tabpanel" id="ppan-T" aria-labelledby="ptab-T"
+     tabindex="0" hidden>
+  <div class="psel__fig" data-art='{"category": "clip-on-wheel-weights", "clipProfile": "T", "material": "Zinc", "sizeValue": 1.75, "sizeSystem": "imperial", "sizeLabel": "1.75 oz"}' data-dims><span class="photo-slot">Drawn from spec</span></div>
+  <div class="psel__txt">
+    <span class="eyebrow eyebrow--plain">T profile</span>
+    <h3 class="h3">T-flange rims</h3>
+    <p class="small" style="line-height:1.5">T clip profile. Flat clip crown seating on a squared flange top.</p>
+    <dl>
+      <dt>Sizes</dt><dd>0.25 oz &ndash; 3.00 oz</dd>
+      <dt>Measure</dt><dd>Imperial</dd>
+      <dt>Material</dt><dd>Lead, Steel, Zinc</dd>
+      <dt>Coating</dt><dd>Coated</dd>
+      <dt>Pack</dt><dd>25 pcs / box</dd>
+    </dl>
+    <a class="btn btn--sm" href="catalog.html?profile=T" style="align-self:flex-start;margin-top:auto">
+      View 36 T SKUs <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg></a>
+  </div>
+</div><div class="psel__panel" role="tabpanel" id="ppan-FN" aria-labelledby="ptab-FN"
+     tabindex="0" hidden>
+  <div class="psel__fig" data-art='{"category": "clip-on-wheel-weights", "clipProfile": "FN", "material": "Zinc", "sizeValue": 35, "sizeSystem": "metric", "sizeLabel": "35 g"}' data-dims><span class="photo-slot">Drawn from spec</span></div>
+  <div class="psel__txt">
+    <span class="eyebrow eyebrow--plain">FN profile</span>
+    <h3 class="h3">FN-flange rims</h3>
+    <p class="small" style="line-height:1.5">FN clip profile. Softened crown radius, metric sizes only.</p>
+    <dl>
+      <dt>Sizes</dt><dd>5 g &ndash; 60 g</dd>
+      <dt>Measure</dt><dd>Metric</dd>
+      <dt>Material</dt><dd>Lead, Steel, Zinc</dd>
+      <dt>Coating</dt><dd>Coated</dd>
+      <dt>Pack</dt><dd>25 pcs / box</dd>
+    </dl>
+    <a class="btn btn--sm" href="catalog.html?profile=FN" style="align-self:flex-start;margin-top:auto">
+      View 36 FN SKUs <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg></a>
+  </div>
+</div></div>
+</div>
+    <div class="note" style="margin-top:var(--s6);max-width:76ch">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+      <p>Not sure which flange you are on? Call 1-404-695-7300 with the rim make and we will confirm the profile
+      before you order. Twenty years of this is faster than a fitment chart.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRADE PRICING ============ -->
+<section class="section bg-2" id="trade">
+  <div class="wrap">
+    <div class="shead">
+      <div>
+        <span class="eyebrow">Pricing</span>
+        <h2 class="h2">One wholesale price. Nationwide.</h2>
+        <p class="lede" style="margin-top:var(--s3)">No regional price books, no rep-by-rep discretion, no
+        negotiating every reorder. Approved trade accounts see a single wholesale price on every part number in the
+        catalog, the same in Georgia as in Oregon.</p>
+      </div>
+    </div>
+    <div class="tiers">
+      <div class="tier tier--muted">
+        <span class="lbl">Guest</span>
+        <h3 class="h3">Public retail price</h3>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Full catalog and specifications, no sign-in</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Retail price shown on every part number</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Order by phone or online</span></li>
+        </ul>
+        <a class="btn btn--ghost btn--block" href="catalog.html" style="margin-top:auto">Browse as guest</a>
+      </div>
+      <div class="tier tier--trade">
+        <span class="tier__flag">Trade</span>
+        <span class="lbl">Approved account</span>
+        <h3 class="h3">Wholesale price</h3>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>One nationwide wholesale price, all 370 SKUs</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Quick order by part number and repeat schedules</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Pricing is served only after sign-in &mdash; never exposed publicly</span></li>
+        </ul>
+        <div class="trade-lock" role="group" aria-label="Trade price example">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
+          <div>
+            <span class="lbl" style="display:block">Your trade price</span>
+            <span class="trade-lock__mask" aria-label="Hidden until sign-in">$<span></span><span></span>.<span></span><span></span></span>
+          </div>
+        </div>
+        <a class="btn btn--block" href="#trade">Apply for a trade account <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg></a>
+        <p class="small">Independent shops, service chains, mobile techs and jobbers. Approval by phone.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FULFILMENT ============ -->
+<section class="section bg-w" id="fulfilment">
+  <div class="wrap">
+    <div class="shead">
+      <div>
+        <span class="eyebrow">Fulfilment</span>
+        <h2 class="h2">Now shipping from Georgia</h2>
+        <p class="lede" style="margin-top:var(--s3)">Our whole North American operation moved from Vancouver to a
+        US warehouse in Peachtree City. Domestic stock, domestic freight, no border on your reorder.</p>
+      </div>
+    </div>
+    <div class="ff">
+      <div class="ff__i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8l-9-5-9 5v8l9 5 9-5z"/><path d="M3.3 7.5L12 12.5l8.7-5M12 22V12.5"/></svg><h3 class="h4">100% order fill rate</h3>
+        <p class="small">On stocked part numbers. We hold depth on the sizes that move, not one box of everything.</p></div>
+      <div class="ff__i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><h3 class="h4">95%+ shipped in 72 hours</h3>
+        <p class="small">Orders placed against stock leave the Peachtree City warehouse inside three days.</p></div>
+      <div class="ff__i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 3.5v6c0 5-3.4 9.3-8 10.5-4.6-1.2-8-5.5-8-10.5v-6L12 2z"/><path d="M9 12l2 2 4-4"/></svg><h3 class="h4">Quality-controlled, OEM-compliant coatings</h3>
+        <p class="small">Coated weights use OEM-compliant coatings. Adhesive weights use EasyPeel tape.</p></div>
+    </div>
+    <div class="note" style="margin-top:var(--s6);max-width:76ch">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 3h14v13H1z"/><path d="M15 8h4l4 4v4h-8V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+      <p><strong>465 Hwy 74 South, Peachtree City, GA 30269</strong><br>
+      Call <a href="tel:+14046957300" class="mono" style="color:var(--accent-text);font-weight:700">1-404-695-7300</a>
+      to confirm stock on a large or scheduled order before you place it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ QUICK ORDER ============ -->
+<section class="section bg-2">
+  <div class="wrap qo">
+    <div>
+      <span class="eyebrow">Reordering</span>
+      <h2 class="h2" style="margin-top:var(--s3)">Quick order by part number</h2>
+      <p class="lede" style="margin-top:var(--s3)">If you buy the same eight part numbers every month, you should not
+      have to browse for them. Paste your list, set quantities, done.</p>
+      <div class="badge-row" style="margin-top:var(--s6)">
+        <img src="../../../../public/brand/sts-badge.png" alt="STS badge" width="496" height="271">
+        <p class="small measure" style="max-width:30ch">Trade accounts can save a repeat schedule and reorder it in one action.</p>
+      </div>
+    </div>
+    <form class="plate" style="padding:var(--s5)" action="#" onsubmit="return false">
+      <table class="qo__tbl">
+        <caption class="vh">Quick order form</caption>
+        <thead><tr>
+          <th scope="col"><span class="lbl">Part number</span></th>
+          <th scope="col" style="width:96px"><span class="lbl">Qty</span></th>
+        </tr></thead>
+        <tbody>
+          <tr><td><label class="vh" for="qo1">Part number 1</label><input id="qo1" placeholder="REG-100-Pb"></td>
+              <td><label class="vh" for="qq1">Quantity 1</label><input id="qq1" type="number" min="0" placeholder="0" inputmode="numeric"></td></tr>
+          <tr><td><label class="vh" for="qo2">Part number 2</label><input id="qo2" placeholder="AW-150-Zn"></td>
+              <td><label class="vh" for="qq2">Quantity 2</label><input id="qq2" type="number" min="0" placeholder="0" inputmode="numeric"></td></tr>
+          <tr><td><label class="vh" for="qo3">Part number 3</label><input id="qo3" placeholder="TR413"></td>
+              <td><label class="vh" for="qq3">Quantity 3</label><input id="qq3" type="number" min="0" placeholder="0" inputmode="numeric"></td></tr>
+          <tr><td><label class="vh" for="qo4">Part number 4</label><input id="qo4" placeholder="Add another"></td>
+              <td><label class="vh" for="qq4">Quantity 4</label><input id="qq4" type="number" min="0" placeholder="0" inputmode="numeric"></td></tr>
+        </tbody>
+      </table>
+      <p class="help" style="margin-top:var(--s3)">Quantities are in the unit shown on each part &mdash; boxes for
+      weights, pieces for valves and lug nuts.</p>
+      <button class="btn btn--block" type="submit" style="margin-top:var(--s4)">Add to order <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg></button>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr__grid">
+      <div>
+        <div class="ftr__logo"><img src="../../../../public/brand/steady-wordmark.png" alt="Steady Tire Supply" width="1032" height="302"></div>
+        <p class="small" style="max-width:34ch">Wholesale wheel accessories for the independent tire trade. Twenty years in
+        wheel weights, now shipping across the United States from Georgia.</p>
+      </div>
+      <div>
+        <h3>Catalog</h3>
+        <ul><li><a href="catalog.html">Clip-On Weights</a></li><li><a href="#adhesive">Adhesive Weights</a></li><li><a href="#tpms">TPMS &amp; Valves</a></li><li><a href="#lugnuts">Lug Nuts</a></li></ul>
+      </div>
+      <div>
+        <h3>Trade</h3>
+        <ul>
+          <li><a href="#trade">Open a trade account</a></li>
+          <li><a href="#trade">Trade sign-in</a></li>
+          <li><a href="#quickorder">Quick order by part number</a></li>
+          <li><a href="#fulfilment">Shipping &amp; fulfilment</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <ul>
+          <li><a href="tel:+14046957300" class="mono" style="font-weight:700">1-404-695-7300</a></li>
+          <li style="max-width:22ch">465 Hwy 74 South, Peachtree City, GA 30269</li>
+          <li>Mon&ndash;Fri, business hours ET</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ftr__btm">
+      <span>&copy; 2026 Steady Tire Supply. All rights reserved.</span>
+      <span class="mono">STS &middot; www.stsorder.com</span>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+
+/* ============================================================
+   STS — technical drawing engine + UI behaviour
+   Every product "image" on this site is generated from its own
+   spec record. No photography required; when photography lands
+   it drops into .plate__art as an inset without a redesign.
+   ============================================================ */
+(function(){
+'use strict';
+
+/* ---------- clip profile geometry (real STS clipProfile values) ---------- */
+var PROFILES = {
+  'Standard':{w:20,taper:.78,tipY:34,inDrop:30,outDrop:52,top:'round'},
+  'AW'      :{w:12,taper:.55,tipY:30,inDrop:34,outDrop:58,top:'round'},
+  'MC'      :{w:11,taper:.62,tipY:38,inDrop:26,outDrop:44,top:'round'},
+  'T'       :{w:17,taper:.86,tipY:32,inDrop:22,outDrop:46,top:'flat'},
+  'FN'      :{w:14,taper:.68,tipY:31,inDrop:30,outDrop:54,top:'soft'},
+  'IAW'     :{w:12,taper:.55,tipY:24,inDrop:44,outDrop:68,top:'round'}
+};
+var MAT = { Lead:'pb', Zinc:'zn', Steel:'fe' };
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){
+  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function uid(){ uid.n=(uid.n||0)+1; return 'p'+uid.n; }
+
+/* Hatch pattern per material: solid / diagonal / cross.
+   Material is encoded three ways (symbol, hatch, tone) so it never
+   depends on colour alone. */
+function hatch(id,mat){
+  if(mat==='Lead') return '<pattern id="'+id+'" width="6" height="6" patternUnits="userSpaceOnUse">'+
+    '<rect width="6" height="6" fill="currentColor" opacity=".82"/></pattern>';
+  if(mat==='Zinc') return '<pattern id="'+id+'" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'+
+    '<rect width="6" height="6" fill="currentColor" opacity=".16"/><rect width="2.6" height="6" fill="currentColor" opacity=".9"/></pattern>';
+  return '<pattern id="'+id+'" width="7" height="7" patternUnits="userSpaceOnUse">'+
+    '<rect width="7" height="7" fill="currentColor" opacity=".12"/>'+
+    '<path d="M0,7 L7,0 M-1,1 L1,-1 M6,8 L8,6" stroke="currentColor" stroke-width="1.5" opacity=".85"/>'+
+    '<path d="M0,0 L7,7 M-1,6 L1,8 M6,-1 L8,1" stroke="currentColor" stroke-width="1.5" opacity=".85"/></pattern>';
+}
+
+/* ---------- CLIP-ON WEIGHT cross-section ----------
+   Draws the rim flange, the spring clip that hooks over it, and the
+   mass body. Mass height scales with the weight's real sizeValue, so
+   a 3.00 oz visibly outweighs a 0.25 oz. */
+function clipSVG(p,opt){
+  opt = opt||{};
+  var g = PROFILES[p.clipProfile] || PROFILES.Standard;
+  var id = uid(), hid = id+'h';
+  var cx=70, base=118, w=g.w, tw=w*g.taper, tipY=g.tipY;
+  var x0=cx-w/2, x1=cx+w/2, t0=cx-tw/2, t1=cx+tw/2;
+
+  /* normalise mass by size within its own measurement system */
+  var v=p.sizeValue||1, lo,hi;
+  if(p.sizeSystem==='metric'){ lo=5; hi=60; } else { lo=.25; hi=3; }
+  var norm=Math.max(0,Math.min(1,(v-lo)/(hi-lo)));
+  var massH = 20 + 46*norm, massW = 26, massX = x1+7, massY = tipY+6;
+
+  var flange='M'+x0+','+base+' L'+x0+','+(tipY+14)+' L'+t0+','+tipY+
+             ' L'+t1+','+tipY+' L'+x1+','+(tipY+14)+' L'+x1+','+base+' Z';
+
+  var over;
+  if(g.top==='flat')      over='L'+(x0-4)+','+(tipY-6)+' L'+(x1+4)+','+(tipY-6)+' ';
+  else if(g.top==='soft') over='Q'+(x0-4)+','+(tipY-9)+' '+cx+','+(tipY-9)+' Q'+(x1+4)+','+(tipY-9)+' '+(x1+4)+','+(tipY-2)+' ';
+  else                    over='Q'+cx+','+(tipY-13)+' '+(x1+4)+','+(tipY-2)+' ';
+  var clip='M'+(x0-4)+','+(tipY+g.inDrop)+' L'+(x0-4)+','+(tipY-2)+' '+over+'L'+(x1+4)+','+(tipY+g.outDrop);
+
+  var dims='';
+  if(opt.dims){
+    var dx=massX+massW+16;
+    dims='<g stroke="currentColor" stroke-width="1" opacity=".5" fill="none">'+
+      '<path d="M'+(massX+massW)+','+massY+' L'+(dx+4)+','+massY+'M'+(massX+massW)+','+(massY+massH)+' L'+(dx+4)+','+(massY+massH)+'"/>'+
+      '<path d="M'+dx+','+massY+' L'+dx+','+(massY+massH)+'"/>'+
+      '<path d="M'+(dx-3)+','+(massY+4)+' L'+dx+','+massY+' L'+(dx+3)+','+(massY+4)+'"/>'+
+      '<path d="M'+(dx-3)+','+(massY+massH-4)+' L'+dx+','+(massY+massH)+' L'+(dx+3)+','+(massY+massH-4)+'"/></g>'+
+      '<text x="'+(dx+9)+'" y="'+(massY+massH/2+3)+'" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" opacity=".75">'+esc(p.sizeLabel||'')+'</text>';
+  }
+
+  return '<svg viewBox="0 0 200 130" role="img" aria-label="'+
+    esc('Cross-section: '+(p.clipProfile||'')+' profile clip-on weight, '+(p.material||'')+', '+(p.sizeLabel||''))+
+    '" class="dwg dwg--'+(MAT[p.material]||'pb')+'"><defs>'+hatch(hid,p.material)+'</defs>'+
+    /* rim datum */
+    '<path d="M8,'+base+' L192,'+base+'" stroke="currentColor" stroke-width="1" opacity=".28" stroke-dasharray="5 4"/>'+
+    '<text x="8" y="'+(base+13)+'" font-family="JetBrains Mono, monospace" font-size="8" fill="currentColor" opacity=".45" letter-spacing=".5">RIM FLANGE</text>'+
+    /* flange */
+    '<path d="'+flange+'" fill="currentColor" opacity=".14"/>'+
+    '<path d="'+flange+'" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".65"/>'+
+    /* mass */
+    '<rect x="'+massX+'" y="'+massY+'" width="'+massW+'" height="'+massH+'" rx="2" fill="url(#'+hid+')"/>'+
+    '<rect x="'+massX+'" y="'+massY+'" width="'+massW+'" height="'+massH+'" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>'+
+    /* clip */
+    '<path d="'+clip+'" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" class="dwg__clip"/>'+
+    dims+'</svg>';
+}
+
+/* ---------- ADHESIVE tape weight ---------- */
+function adhesiveSVG(p){
+  var id=uid()+'h', segs=6, i, x, out='';
+  for(i=0;i<segs;i++){ x=34+i*22;
+    out+='<rect x="'+x+'" y="44" width="19" height="'+(p&&p.profile==='Standard Profile'?30:22)+'" rx="1.5" fill="url(#'+id+')" stroke="currentColor" stroke-width="1.6"/>';
+  }
+  return '<svg viewBox="0 0 200 130" role="img" aria-label="Cross-section: steel adhesive tape weight strip" class="dwg dwg--fe"><defs>'+hatch(id,'Steel')+'</defs>'+
+    '<path d="M8,110 L192,110" stroke="currentColor" stroke-width="1" opacity=".28" stroke-dasharray="5 4"/>'+
+    '<text x="8" y="123" font-family="JetBrains Mono, monospace" font-size="8" fill="currentColor" opacity=".45">RIM BARREL</text>'+
+    '<rect x="30" y="76" width="145" height="9" rx="1" fill="currentColor" opacity=".2"/>'+
+    '<rect x="30" y="76" width="145" height="9" rx="1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"/>'+
+    '<text x="30" y="97" font-family="JetBrains Mono, monospace" font-size="8" fill="currentColor" opacity=".6">EASYPEEL TAPE</text>'+
+    out+'</svg>';
+}
+
+/* ---------- TPMS / valve ---------- */
+function valveSVG(){
+  return '<svg viewBox="0 0 200 130" role="img" aria-label="Cross-section: snap-in tire valve stem" class="dwg dwg--zn">'+
+    '<path d="M8,104 L192,104" stroke="currentColor" stroke-width="1" opacity=".28" stroke-dasharray="5 4"/>'+
+    '<text x="8" y="117" font-family="JetBrains Mono, monospace" font-size="8" fill="currentColor" opacity=".45">RIM SEAT</text>'+
+    '<path d="M84,104 C76,104 74,96 78,90 L86,72 L114,72 L122,90 C126,96 124,104 116,104 Z" fill="currentColor" opacity=".16"/>'+
+    '<path d="M84,104 C76,104 74,96 78,90 L86,72 L114,72 L122,90 C126,96 124,104 116,104 Z" fill="none" stroke="currentColor" stroke-width="1.8"/>'+
+    '<rect x="88" y="26" width="24" height="48" rx="3" fill="currentColor" opacity=".18"/>'+
+    '<rect x="88" y="26" width="24" height="48" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/>'+
+    '<path d="M91,34 H109 M91,41 H109 M91,48 H109 M91,55 H109" stroke="currentColor" stroke-width="1.3" opacity=".55"/>'+
+    '<rect x="84" y="14" width="32" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>'+
+    '<text x="126" y="34" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" opacity=".65">CAP</text>'+
+    '<text x="126" y="56" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" opacity=".65">CORE</text></svg>';
+}
+
+/* ---------- lug nut ---------- */
+function lugSVG(){
+  var pts=[],i,a,cx=100,cy=64,r=40;
+  for(i=0;i<6;i++){ a=Math.PI/180*(60*i-90); pts.push((cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1)); }
+  var id=uid()+'h';
+  return '<svg viewBox="0 0 200 130" role="img" aria-label="Plan view: hex lug nut with thread bore" class="dwg dwg--fe"><defs>'+hatch(id,'Steel')+'</defs>'+
+    '<polygon points="'+pts.join(' ')+'" fill="url(#'+id+')" stroke="currentColor" stroke-width="2"/>'+
+    '<circle cx="100" cy="64" r="21" fill="var(--surface-2, #F5F6F8)" stroke="currentColor" stroke-width="1.8"/>'+
+    '<circle cx="100" cy="64" r="15" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".7" stroke-dasharray="3 3"/>'+
+    '<path d="M100,20 L100,10 M144,64 L156,64" stroke="currentColor" stroke-width="1" opacity=".45"/>'+
+    '<text x="150" y="60" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" opacity=".6">HEX</text></svg>';
+}
+
+function artFor(p,opt){
+  if(!p) return '';
+  switch(p.category){
+    case 'clip-on-wheel-weights': return clipSVG(p,opt);
+    case 'adhesive-wheel-weights': return adhesiveSVG(p);
+    case 'tpms-and-valves': return valveSVG();
+    case 'lug-nuts': return lugSVG();
+    default: return clipSVG(p,opt);
+  }
+}
+
+function stamp(mat,sym){
+  if(!mat) return '';
+  return '<span class="stamp stamp--'+(MAT[mat]||'fe')+'"><span class="stamp__sym" aria-hidden="true">'+esc(sym||'')+'</span>'+esc(mat)+'</span>';
+}
+function money(n){ return '$'+Number(n).toFixed(2); }
+
+/* ---------- reveal on scroll ---------- */
+function reveal(){
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches){
+    Array.prototype.forEach.call(els,function(e){e.classList.add('is-in');}); return;
+  }
+  var io=new IntersectionObserver(function(en){
+    en.forEach(function(x){
+      if(x.isIntersecting){
+        var d=(+x.target.dataset.d||0);
+        setTimeout(function(){x.target.classList.add('is-in');}, Math.min(d*45,320));
+        io.unobserve(x.target);
+      }
+    });
+  },{rootMargin:'0px 0px -8% 0px',threshold:.08});
+  Array.prototype.forEach.call(els,function(e){io.observe(e);});
+}
+
+/* ---------- mobile nav ---------- */
+function nav(){
+  var b=document.querySelector('[data-menu]'), m=document.getElementById('mnav');
+  if(!b||!m) return;
+  b.addEventListener('click',function(){
+    var open=m.classList.toggle('is-open');
+    b.setAttribute('aria-expanded',open?'true':'false');
+    b.setAttribute('aria-label',open?'Close menu':'Open menu');
+  });
+}
+
+/* ---------- trade price preview toggle ---------- */
+function trade(){
+  Array.prototype.forEach.call(document.querySelectorAll('[data-trade-toggle]'),function(btn){
+    btn.addEventListener('click',function(){
+      var on=document.body.classList.toggle('trade-on');
+      btn.setAttribute('aria-pressed',on?'true':'false');
+      Array.prototype.forEach.call(document.querySelectorAll('[data-trade-label]'),function(l){
+        l.textContent = on ? 'Signed in as trade' : 'Preview trade view';
+      });
+    });
+  });
+}
+
+window.STS = {
+  PROFILES:PROFILES, MAT:MAT, esc:esc, artFor:artFor, clipSVG:clipSVG,
+  stamp:stamp, money:money, reveal:reveal
+};
+
+document.addEventListener('DOMContentLoaded',function(){
+  /* hydrate any declarative art slots */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-art]'),function(el){
+    var p;
+    try{ p=JSON.parse(el.getAttribute('data-art')); }catch(e){ return; }
+    el.innerHTML = artFor(p, el.hasAttribute('data-dims')?{dims:true}:null) + el.innerHTML;
+  });
+  reveal(); nav(); trade();
+  if(typeof window.pageInit==='function') window.pageInit();
+});
+})();
+
+
+window.pageInit = function(){
+  /* profile tablist: roving tabindex + arrow keys */
+  var tabs = [].slice.call(document.querySelectorAll('.psel__btn'));
+  function select(t){
+    tabs.forEach(function(b){
+      var on = b === t;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+      var pan = document.getElementById(b.getAttribute('aria-controls'));
+      if(pan) pan.hidden = !on;
+    });
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click', function(){ select(t); });
+    t.addEventListener('keydown', function(e){
+      var k = e.key, j = null;
+      if(k==='ArrowDown'||k==='ArrowRight') j = (i+1)%tabs.length;
+      else if(k==='ArrowUp'||k==='ArrowLeft') j = (i-1+tabs.length)%tabs.length;
+      else if(k==='Home') j = 0;
+      else if(k==='End') j = tabs.length-1;
+      if(j!==null){ e.preventDefault(); select(tabs[j]); tabs[j].focus(); }
+    });
+  });
+  /* example part-number chips fill the hero search */
+  var q = document.getElementById('heroq');
+  [].forEach.call(document.querySelectorAll('[data-eg]'), function(b){
+    b.addEventListener('click', function(){
+      if(q){ q.value = b.dataset.eg; q.focus(); }
+    });
+  });
+};
+
+</script>
+</body>
+</html>

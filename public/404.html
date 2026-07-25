@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Steady Tire Supply</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <script>
+      // GitHub Pages serves 404.html for any unknown path, which is every client-side route on a
+      // SPA. Stash the requested path and hand it to the app, which replays it into the router.
+      // Without this, a deep link or a page refresh anywhere but "/" returns a hard 404.
+      sessionStorage.setItem('sts.redirect', location.pathname + location.search + location.hash)
+      var base = location.pathname.indexOf('/sts-website/') === 0 ? '/sts-website/' : '/'
+      location.replace(base)
+    </script>
+  </head>
+  <body></body>
+</html>

@@ -1,0 +1,45 @@
+[
+  {
+    "slug": "clip-on-wheel-weights",
+    "name": "Clip-On Wheel Weights",
+    "blurb": "Lead, zinc and steel clip-on weights in coated and un-coated series, across every common rim-flange profile.",
+    "facets": [
+      "material",
+      "coating",
+      "clipProfile",
+      "sizeSystem",
+      "sizeLabel"
+    ]
+  },
+  {
+    "slug": "adhesive-wheel-weights",
+    "name": "Adhesive Wheel Weights",
+    "blurb": "Steel tape weights in low and standard profile, three coatings and three tape systems, by the box or the roll.",
+    "facets": [
+      "color",
+      "tape",
+      "profile",
+      "sizeLabel",
+      "packUnit"
+    ]
+  },
+  {
+    "slug": "tpms-and-valves",
+    "name": "TPMS & Tire Valves",
+    "blurb": "TPMS sensors and service kits plus the full TR-series snap-in and clamp-in valve range.",
+    "facets": [
+      "subcategory",
+      "series",
+      "packQty"
+    ]
+  },
+  {
+    "slug": "lug-nuts",
+    "name": "Lug Nuts",
+    "blurb": "Seventy part numbers across 16, 19, 21 and 22 mm HEX and every common thread pitch. Priced per piece.",
+    "facets": [
+      "hex",
+      "thread"
+    ]
+  }
+]

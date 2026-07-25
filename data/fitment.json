@@ -1,0 +1,7 @@
+{
+  "status": "pending-extraction",
+  "source": "STS Product Catalog application guide",
+  "note": "Populated by scripts/build_fitment.py from the catalog vision extraction.",
+  "codes": {},
+  "rows": []
+}
