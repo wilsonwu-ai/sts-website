@@ -6,36 +6,39 @@ import { products } from '../lib/catalog'
 /**
  * Vehicle application guide.
  *
- * This is the flagship feature. Competitive research across 24 vendors found that NOT ONE
- * wheel-weight supplier, manufacturer or distributor, offers any interactive way to determine the
- * correct weight for a wheel: the category leader ships a 2018 PDF and a printed wall chart, and
- * its own "Application Chart" nav item resolves to an empty page. Meanwhile every TPMS vendor has
- * a year/make/model lookup, so the pattern is already normalised one category over.
+ * The flagship feature. Across 24 competitors checked, not one wheel-weight supplier -
+ * manufacturer or distributor - offers any interactive way to find the right weight for a wheel.
+ * The category leader ships a 2018 PDF and its own "Application Chart" page renders empty, while
+ * every TPMS supplier one category over has had a year/make/model lookup for years.
  *
- * SAFETY: fitment data is advisory. The wrong clip profile on a customer's wheel is a real failure
- * mode, so the guide always states that the rim flange should be verified with a gauge, exactly as
- * the printed catalog does. Every year cell was extracted twice, independently, and reconciled;
- * anything that could not be read confidently was dropped rather than guessed.
+ * SAFETY. Fitting the wrong clip profile is a real failure, not a cosmetic one, so:
+ *   - every cell was transcribed twice independently and adjudicated against the image
+ *   - cells that could not be read confidently were dropped, never guessed
+ *   - the advisory to verify with a rim gauge is on the page, not buried, exactly as the
+ *     printed catalog does it
+ *   - where the guide specifies a profile STS does not stock, we say so rather than
+ *     substituting something close
  */
 
-const CODE_MEANING = {
-  REG: 'Standard steel-wheel clip',
-  AW: 'Alloy wheel clip',
-  IAW: 'Alloy wheel clip, taller flange grip',
-  MC: 'MC clip profile',
-  T: 'T clip profile',
-  FN: 'FN clip profile',
-  EN: 'EN clip profile',
-  TALINC: 'TALINC clip profile',
-  ADH: 'Adhesive (tape) weight, not a clip-on',
+const STOCKED_SERIES = {
+  FN: ['FNc'],
+  IAW: ['IAWc'],
+  AW: ['AW', 'AWc'],
+  MC: ['MC', 'MCc'],
+  T: ['Tc'],
+  REG: ['REG'],
 }
 
-function seriesFor(code) {
-  // Map a fitment code to the STS series codes that actually carry it.
-  const map = { FN: ['FNc'], IAW: ['IAWc'], AW: ['AW', 'AWc'], MC: ['MC', 'MCc'], T: ['Tc'], REG: ['REG'] }
-  const series = map[code] || []
+function partsFor(code) {
+  const series = STOCKED_SERIES[code]
+  if (!series) return []
   return products.filter((p) => series.includes(p.seriesCode))
 }
+
+const titleCase = (s) =>
+  String(s)
+    .replace(/[\w']+/g, (w) => w[0] + w.slice(1).toLowerCase())
+    .replace(/&/g, ' & ')
 
 export default function ApplicationGuide() {
   const [make, setMake] = useState('')
@@ -61,7 +64,12 @@ export default function ApplicationGuide() {
     const hit = row?.years.find((y) => String(y.year) === String(year))
     if (!hit) return null
     const codes = Array.isArray(hit.code) ? hit.code : [hit.code]
-    return { codes, matches: codes.flatMap((c) => (c === 'ADH' ? [] : seriesFor(c))) }
+    return codes.map((c) => ({
+      code: c,
+      meaning: fitment.codes?.[c] || c,
+      adhesive: c === 'ADH',
+      parts: partsFor(c),
+    }))
   }, [rows, make, model, year])
 
   return (
@@ -83,38 +91,40 @@ export default function ApplicationGuide() {
       {!ready ? (
         <div className="empty">
           <h2>Vehicle data is being prepared</h2>
-          <p>
-            The lookup is built and the vehicle tables are being transcribed from the printed
-            application chart. In the meantime, the clip profiles themselves are explained in the
-            technical resources, and the whole range is browsable by profile.
-          </p>
-          <p>
-            <Link to="/resources#part-number-decoder" className="btn btn--primary">Part number decoder</Link>{' '}
-            <Link to="/catalog/clip-on-wheel-weights" className="btn btn--ghost">Browse clip-on weights</Link>
-          </p>
+          <p>The clip profiles are explained in the technical resources in the meantime.</p>
+          <Link to="/resources" className="btn btn--primary">Technical resources</Link>
         </div>
       ) : (
         <>
           <form className="ymm" onSubmit={(e) => e.preventDefault()}>
             <div className="field">
               <label htmlFor="make">Make</label>
-              <select id="make" value={make} onChange={(e) => { setMake(e.target.value); setModel(''); setYear('') }}>
+              <select
+                id="make"
+                value={make}
+                onChange={(e) => { setMake(e.target.value); setModel(''); setYear('') }}
+              >
                 <option value="">Select a make</option>
-                {makes.map((m) => <option key={m}>{m}</option>)}
+                {makes.map((m) => <option key={m} value={m}>{titleCase(m)}</option>)}
               </select>
             </div>
             <div className="field">
               <label htmlFor="model">Model</label>
-              <select id="model" value={model} disabled={!make} onChange={(e) => { setModel(e.target.value); setYear('') }}>
-                <option value="">Select a model</option>
-                {models.map((m) => <option key={m}>{m}</option>)}
+              <select
+                id="model"
+                value={model}
+                disabled={!make}
+                onChange={(e) => { setModel(e.target.value); setYear('') }}
+              >
+                <option value="">{make ? 'Select a model' : 'Choose a make first'}</option>
+                {models.map((m) => <option key={m} value={m}>{titleCase(m)}</option>)}
               </select>
             </div>
             <div className="field">
               <label htmlFor="year">Year</label>
               <select id="year" value={year} disabled={!model} onChange={(e) => setYear(e.target.value)}>
-                <option value="">Select a year</option>
-                {years.map((y) => <option key={y}>{y}</option>)}
+                <option value="">{model ? 'Select a year' : 'Choose a model first'}</option>
+                {years.map((y) => <option key={y} value={y}>{y}</option>)}
               </select>
             </div>
           </form>
@@ -122,28 +132,51 @@ export default function ApplicationGuide() {
           {answer && (
             <section className="ymm__answer" aria-live="polite">
               <h2>
-                {year} {make} {model}
+                {year} {titleCase(make)} {titleCase(model)}
               </h2>
-              <ul className="ymm__codes">
-                {answer.codes.map((c) => (
-                  <li key={c}>
-                    <span className="badge badge--lg mono">{c}</span>
-                    <span>{CODE_MEANING[c] || c}</span>
-                  </li>
-                ))}
-              </ul>
-              {answer.matches.length > 0 && (
-                <p>
-                  <Link
-                    className="btn btn--primary"
-                    to={`/catalog/clip-on-wheel-weights?clipProfile=${encodeURIComponent(answer.codes[0])}`}
-                  >
-                    Show matching part numbers
-                  </Link>
-                </p>
-              )}
+
+              {answer.map((a) => (
+                <div key={a.code} className="ymm__result">
+                  <p className="ymm__codeline">
+                    <span className="badge badge--lg mono">{a.code}</span>
+                    <span>{a.meaning}</span>
+                  </p>
+
+                  {a.adhesive ? (
+                    <p>
+                      This application takes an adhesive tape weight rather than a clip-on.{' '}
+                      <Link to="/catalog/adhesive-wheel-weights">Browse adhesive weights</Link>.
+                    </p>
+                  ) : a.parts.length > 0 ? (
+                    <p>
+                      <Link
+                        className="btn btn--primary"
+                        to={`/catalog/clip-on-wheel-weights?clipProfile=${encodeURIComponent(a.code)}`}
+                      >
+                        Show the {a.code} range ({a.parts.length} part numbers)
+                      </Link>
+                    </p>
+                  ) : (
+                    // Say so rather than substituting a profile that is merely close. The EN
+                    // profile appears in the printed guide but is not in the current price list.
+                    <p>
+                      We do not currently list the {a.code} profile.{' '}
+                      <Link to="/contact">Contact us</Link> and we will confirm availability.
+                    </p>
+                  )}
+                </div>
+              ))}
+
+              <p className="ymm__note">Verify the rim flange with a gauge before fitting.</p>
             </section>
           )}
+
+          <p className="ymm__provenance">
+            {fitment.cellCount.toLocaleString()} applications across {fitment.makeCount} makes and{' '}
+            {fitment.rowCount} models, transcribed from the STS product catalog. Each entry was read
+            twice independently and checked against the printed chart. Anything that could not be
+            read with confidence was left out rather than guessed.
+          </p>
         </>
       )}
     </div>

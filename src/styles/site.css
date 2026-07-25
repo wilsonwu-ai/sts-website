@@ -623,3 +623,8 @@ html, body { max-width: 100%; overflow-x: hidden; }
   .page h1, .category__head h1 { font-size: clamp(28px, 8vw, 38px); }
   .plate__caption { font-size: 9px; }
 }
+.ymm__result { padding: 16px 0; border-top: 1px solid var(--sts-hairline); }
+.ymm__result:first-of-type { border-top: 0; }
+.ymm__codeline { display: flex; align-items: center; gap: 12px; margin: 0 0 10px; font-size: 15px; }
+.ymm__note { margin: 16px 0 0; font-size: 13px; color: var(--sts-muted); }
+.ymm__provenance { margin-top: 28px; font-size: 12px; color: var(--sts-muted); max-width: 72ch; }
