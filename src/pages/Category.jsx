@@ -45,6 +45,7 @@ export default function Category() {
   const [view, setView] = useState('matrix')
   const [sort, setSort] = useState('size')
   const [limit, setLimit] = useState(120)
+  const [filtersOpen, setFiltersOpen] = useState(false)
 
   const meta = categoryBySlug.get(category)
   const pool = useMemo(() => (meta ? categoryProducts(category) : []), [category, meta])
@@ -100,7 +101,22 @@ export default function Category() {
       </header>
 
       <div className="category__body">
-        <aside className="facets" aria-label="Filter products">
+        <button
+          type="button"
+          className="facets__toggle btn btn--ghost"
+          aria-expanded={filtersOpen}
+          aria-controls="facet-rail"
+          onClick={() => setFiltersOpen((v) => !v)}
+        >
+          {filtersOpen ? 'Hide filters' : 'Filter'}
+          {chips.length > 0 && <span className="facets__badge mono">{chips.length}</span>}
+        </button>
+
+        <aside
+          id="facet-rail"
+          className={`facets ${filtersOpen ? 'is-open' : ''}`}
+          aria-label="Filter products"
+        >
           <div className="facets__head">
             <h2>Filter</h2>
             {chips.length > 0 && (

@@ -579,3 +579,47 @@ textarea { min-height: 96px; }
   .matrix__group { break-inside: avoid; border-color: #999; }
   body { background: #fff; }
 }
+
+/* --------------------------------------------------------------------- mobile facets */
+
+.facets__toggle { display: none; }
+.facets__badge {
+  min-width: 20px; padding: 1px 6px; margin-left: 8px;
+  background: var(--sts-red); color: #fff; border-radius: 2px; font-size: 12px;
+}
+
+@media (max-width: 860px) {
+  /* Results first. A buyer on a phone should not scroll past thirty checkboxes to reach a part. */
+  .category__body { grid-template-columns: 1fr; }
+  .facets__toggle { display: inline-flex; width: 100%; margin-bottom: 4px; }
+  .facets { display: none; }
+  .facets.is-open { display: block; padding-bottom: 8px; border-bottom: 1px solid var(--sts-hairline); }
+  .matrix__head { padding: 14px; }
+  .matrix__range { font-size: 15px; }
+  .matrix .skutable th, .matrix .skutable td { padding-left: 14px; }
+}
+
+/* Nothing may push the page sideways. Wide content scrolls inside its own container. */
+html, body { max-width: 100%; overflow-x: hidden; }
+.tablewrap { max-width: 100%; -webkit-overflow-scrolling: touch; }
+
+@media (max-width: 640px) {
+  /* The sort select and the three-way view toggle cannot share a row at 390px. Stack them and let
+     each take the full width rather than letting the row push the page sideways. */
+  .results__bar { flex-direction: column; align-items: stretch; gap: 10px; }
+  .results__controls { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  .results__controls select { width: 100%; }
+  .viewtoggle { width: 100%; }
+  .viewtoggle button { flex: 1; padding: 0 8px; }
+
+  .matrix__head { flex-direction: column; gap: 10px; }
+  .matrix__range { font-size: 16px; }
+
+  /* Header: the two account actions are the widest things in the bar. Let them share a row. */
+  .siteheader__actions { display: grid; grid-template-columns: auto 1fr; gap: 8px; align-items: center; }
+  .siteheader__actions .btn { width: 100%; }
+  .siteheader__actions .btn--primary { grid-column: 1 / -1; }
+
+  .page h1, .category__head h1 { font-size: clamp(28px, 8vw, 38px); }
+  .plate__caption { font-size: 9px; }
+}
