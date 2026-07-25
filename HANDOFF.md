@@ -61,11 +61,15 @@ feature we can build, because **no wheel-weight supplier in the market has an in
 it**, while every TPMS supplier does. We checked 24 competitors: the category leader ships a 2018 PDF
 and its own "Application Chart" page renders empty.
 
+**It is now live** with **1,733 applications across 38 makes and 184 models** (2009-2022),
+transcribed from Alex's own catalog. Every cell was read twice independently and adjudicated against
+the printed chart; anything unreadable was dropped rather than guessed, because the wrong clip
+profile on a customer's wheel is a real failure and not a cosmetic one.
+
 But that chart carries a **"WEGMANN Automotive shall not be liable…"** disclaimer, which means the
-underlying data is likely Wegmann's, not STS's. The lookup is built and the page is live; before it
-goes public Alex needs to either confirm he is licensed to republish it, or replace it with STS's own
-application data. Flagging rather than deciding — this is a legal question and worth a professional
-opinion.
+underlying data is likely Wegmann's, not STS's. Before this goes public Alex needs to either confirm
+he is licensed to republish it, or replace it with STS's own application data. Flagging rather than
+deciding — this is a legal question and worth a professional opinion.
 
 The same question applies to the photography in the catalog: several application shots look like a
 manufacturer press kit. Confirm provenance before we extract any of it for the site.
