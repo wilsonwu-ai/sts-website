@@ -1,10 +1,12 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useAccount } from '../context/AccountContext'
+import { submit, formatEnquiry } from '../lib/submit'
+import SubmitResult from '../components/SubmitResult'
 
 export default function BecomeDealer() {
   const { applyForAccount, account } = useAccount()
-  const [sent, setSent] = useState(account.status === 'pending')
+  const [result, setResult] = useState(null)
 
   return (
     <div className="page page--narrow">
@@ -14,15 +16,14 @@ export default function BecomeDealer() {
         store, region or customer.
       </p>
 
-      {sent ? (
-        <div className="notice notice--ok" role="status">
-          <h2>Application received</h2>
-          <p>We review applications and respond by email.</p>
-          <p><Link to="/catalog">Browse the catalog</Link> while you wait.</p>
-        </div>
+      {result ? (
+        <>
+          <SubmitResult result={result} kind="Application" onReset={() => setResult(null)} />
+          <p><Link to="/catalog">Browse the catalog</Link> in the meantime.</p>
+        </>
       ) : (
         <form
-          onSubmit={(e) => {
+          onSubmit={async (e) => {
             e.preventDefault()
             const f = new FormData(e.currentTarget)
             applyForAccount({
@@ -30,7 +31,15 @@ export default function BecomeDealer() {
               name: f.get('name'),
               email: f.get('email'),
             })
-            setSent(true)
+            const body = formatEnquiry('wholesale account application', {
+              Company: f.get('company'),
+              Contact: f.get('name'),
+              Email: f.get('email'),
+              Phone: f.get('phone'),
+              Resale: f.get('resale'),
+              ShipTo: f.get('address'),
+            })
+            setResult(await submit('dealer', { subject: `Wholesale application - ${f.get('company')}`, body }))
           }}
         >
           <div className="field">
@@ -59,9 +68,6 @@ export default function BecomeDealer() {
             <textarea id="d-address" name="address" rows="3" required autoComplete="street-address" />
           </div>
           <button type="submit" className="btn btn--primary btn--lg">Submit application</button>
-          <p className="form__note">
-            Preview build: applications are not yet delivered to the warehouse.
-          </p>
         </form>
       )}
     </div>

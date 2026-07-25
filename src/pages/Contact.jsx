@@ -1,7 +1,9 @@
 import { useState } from 'react'
+import { submit, formatEnquiry } from '../lib/submit'
+import SubmitResult from '../components/SubmitResult'
 
 export default function Contact() {
-  const [sent, setSent] = useState(false)
+  const [result, setResult] = useState(null)
 
   return (
     <div className="page">
@@ -26,16 +28,23 @@ export default function Contact() {
 
         <div className="contact__form">
           <h2>Request a quote</h2>
-          {sent ? (
-            <div className="notice notice--ok" role="status">
-              <h3>Request received</h3>
-              <p>We will come back to you by email. For anything urgent, call the warehouse.</p>
-            </div>
+          {result ? (
+            <SubmitResult result={result} kind="Quote request" onReset={() => setResult(null)} />
           ) : (
             <form
-              onSubmit={(e) => {
+              onSubmit={async (e) => {
                 e.preventDefault()
-                setSent(true)
+                const f = new FormData(e.currentTarget)
+                const body = formatEnquiry('quote request', {
+                  Company: f.get('company'),
+                  Name: f.get('name'),
+                  Email: f.get('email'),
+                  Phone: f.get('phone'),
+                  Type: f.get('type'),
+                  Parts: f.get('parts'),
+                  ShipTo: f.get('zip'),
+                })
+                setResult(await submit('quote', { subject: `Quote request - ${f.get('company') || 'new enquiry'}`, body }))
               }}
             >
               <div className="field">
@@ -80,9 +89,6 @@ export default function Contact() {
                 <input id="zip" name="zip" className="mono" inputMode="numeric" autoComplete="postal-code" />
               </div>
               <button type="submit" className="btn btn--primary btn--lg">Send request</button>
-              <p className="form__note">
-                Preview build: this form does not yet deliver. Call the warehouse for anything real.
-              </p>
             </form>
           )}
         </div>

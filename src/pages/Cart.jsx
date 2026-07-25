@@ -1,7 +1,10 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useCart } from '../context/CartContext'
 import { useAccount } from '../context/AccountContext'
 import { formatMoney, packLabel } from '../lib/catalog'
+import { submit, formatOrderRequest } from '../lib/submit'
+import SubmitResult from '../components/SubmitResult'
 
 /**
  * Cart.
@@ -13,7 +16,21 @@ import { formatMoney, packLabel } from '../lib/catalog'
  */
 export default function Cart() {
   const { lines, summary, setContainers, remove, clear } = useCart()
-  const { isMember } = useAccount()
+  const { isMember, account } = useAccount()
+  const [result, setResult] = useState(null)
+  const [sending, setSending] = useState(false)
+
+  const sendOrder = async () => {
+    setSending(true)
+    const body = formatOrderRequest({ lines, summary, account })
+    const res = await submit('order', {
+      subject: `Order request - ${summary.lineCount} lines, ${summary.pieceCount.toLocaleString()} pieces`,
+      body,
+      meta: { lineCount: summary.lineCount, subtotal: summary.subtotal },
+    })
+    setSending(false)
+    setResult(res)
+  }
 
   if (!lines.length) {
     return (
@@ -28,6 +45,8 @@ export default function Cart() {
   return (
     <div className="page">
       <h1>Cart</h1>
+
+      <SubmitResult result={result} kind="Order request" onReset={() => setResult(null)} />
 
       <div className="tablewrap">
         <table className="skutable carttable">
@@ -99,7 +118,14 @@ export default function Cart() {
               ? 'Indicative member pricing. Freight and tax are quoted separately.'
               : 'Retail pricing. Approved trade accounts see wholesale pricing after login.'}
           </p>
-          <button type="button" className="btn btn--primary btn--lg">Submit order request</button>
+          <button
+            type="button"
+            className="btn btn--primary btn--lg"
+            onClick={sendOrder}
+            disabled={sending || lines.length === 0}
+          >
+            {sending ? 'Preparing…' : 'Submit order request'}
+          </button>
           <p className="cart__note">
             This sends the list to the warehouse for pricing and stock confirmation. It is not a
             completed purchase and nothing is charged.

@@ -628,3 +628,15 @@ html, body { max-width: 100%; overflow-x: hidden; }
 .ymm__codeline { display: flex; align-items: center; gap: 12px; margin: 0 0 10px; font-size: 15px; }
 .ymm__note { margin: 16px 0 0; font-size: 13px; color: var(--sts-muted); }
 .ymm__provenance { margin-top: 28px; font-size: 12px; color: var(--sts-muted); max-width: 72ch; }
+
+/* --------------------------------------------------------------------- submit result */
+
+.submitresult__actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
+.submitresult__detail { margin-top: 8px; }
+.submitresult__detail summary { cursor: pointer; font-size: 13px; font-weight: 600; }
+.submitresult__detail pre {
+  margin: 10px 0 0; padding: 14px; overflow-x: auto;
+  background: var(--sts-ground); color: var(--sts-paper);
+  font-size: 12px; line-height: 1.5; border-radius: 2px; white-space: pre-wrap;
+}
+.submitresult__to { font-size: 12px; color: var(--sts-muted); margin-top: 10px !important; }
