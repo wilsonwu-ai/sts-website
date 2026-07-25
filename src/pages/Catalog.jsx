@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { categories, catalogStats, products, formatMoney, unitPrice } from '../lib/catalog'
+import { asset } from '../lib/asset'
 
 export default function Catalog() {
   return (
@@ -25,7 +26,7 @@ export default function Catalog() {
           return (
             <li key={c.slug} className="cathub__item">
               <div className="cathub__media" aria-hidden="true">
-                <img src="./brand/sts-badge-512.png" alt="" width="48" height="48" />
+                <img src={asset("brand/sts-badge-512.png")} alt="" width="48" height="48" />
               </div>
               <div>
                 <h2><Link to={`/catalog/${c.slug}`}>{c.name}</Link></h2>

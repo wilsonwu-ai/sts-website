@@ -3,6 +3,7 @@ import { Link, NavLink, useNavigate, useLocation } from 'react-router-dom'
 import { useAccount } from '../context/AccountContext'
 import { useCart } from '../context/CartContext'
 import { searchProducts, catalogStats } from '../lib/catalog'
+import { asset } from '../lib/asset'
 
 const NAP = {
   street: '465 Hwy 74 South',
@@ -116,6 +117,23 @@ export default function Layout({ children }) {
   useEffect(() => { setMenuOpen(false) }, [pathname])
   useEffect(() => { window.scrollTo(0, 0) }, [pathname])
 
+  // Sticky table headers and the sticky facet rail both need to clear the site header. Its height
+  // changes with viewport (the nav wraps, the preview banner wraps), so measure it rather than
+  // guessing - a wrong constant here parks the column headers on top of row two.
+  const headerRef = useRef(null)
+  useEffect(() => {
+    const el = headerRef.current
+    if (!el) return
+    const apply = () => {
+      document.documentElement.style.setProperty('--sts-sticky-top', `${Math.round(el.getBoundingClientRect().height)}px`)
+    }
+    apply()
+    const ro = new ResizeObserver(apply)
+    ro.observe(el)
+    window.addEventListener('resize', apply)
+    return () => { ro.disconnect(); window.removeEventListener('resize', apply) }
+  }, [])
+
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
@@ -130,10 +148,10 @@ export default function Layout({ children }) {
         published price list.
       </div>
 
-      <header className="siteheader">
+      <header className="siteheader" ref={headerRef}>
         <div className="siteheader__bar">
           <Link to="/" className="siteheader__logo" aria-label="Steady Tire Supply, home">
-            <img src="./brand/steady-wordmark.png" alt="" width="150" height="44" />
+            <img src={asset("brand/steady-wordmark.png")} alt="" width="150" height="44" />
             <span className="sr-only">Steady Tire Supply</span>
           </Link>
 
@@ -187,7 +205,7 @@ export default function Layout({ children }) {
       <footer className="sitefooter">
         <div className="sitefooter__grid">
           <div className="sitefooter__brand">
-            <img src="./brand/steady-wordmark.png" alt="Steady Tire Supply" width="160" height="47" />
+            <img src={asset("brand/steady-wordmark.png")} alt="Steady Tire Supply" width="160" height="47" />
             <p className="sitefooter__descriptor">Wheel Accessories Distributor</p>
           </div>
 

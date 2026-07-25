@@ -85,21 +85,22 @@ a:hover { color: var(--sts-red-deep); }
 
 .siteheader { position: sticky; top: 0; z-index: 40; background: var(--sts-surface); border-bottom: 1px solid var(--sts-hairline); }
 .siteheader__bar {
-  max-width: var(--sts-container); margin: 0 auto; padding: 12px 24px;
-  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 20px;
+  max-width: var(--sts-container); margin: 0 auto; padding: 10px 24px;
+  display: grid; grid-template-columns: auto auto minmax(180px, 1fr) auto;
+  align-items: center; gap: 18px;
 }
 .siteheader__logo { display: inline-flex; }
-.siteheader__logo img { display: block; height: 38px; width: auto; }
+.siteheader__logo img { display: block; height: 34px; width: auto; }
 .siteheader__toggle { display: none; min-height: 44px; min-width: 44px; background: none; border: 0; font-size: 20px; cursor: pointer; }
-.siteheader__nav { display: flex; gap: 22px; }
+.siteheader__nav { display: flex; gap: 18px; }
 .siteheader__nav a {
-  color: var(--sts-ink); text-decoration: none; font-weight: 600; font-size: 15px;
+  color: var(--sts-ink); text-decoration: none; font-weight: 600; font-size: 14px; white-space: nowrap;
   padding: 8px 0; border-bottom: 2px solid transparent;
 }
 .siteheader__nav a:hover { border-bottom-color: var(--sts-hairline); }
 .siteheader__nav a.active { border-bottom-color: var(--sts-red); }
-.siteheader__search { grid-column: 1 / -1; order: 3; }
-.siteheader__actions { display: flex; align-items: center; gap: 10px; }
+.siteheader__search { min-width: 0; }
+.siteheader__actions { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
 .siteheader__cart { color: var(--sts-ink); text-decoration: none; font-weight: 600; font-size: 15px; }
 .siteheader__count {
   display: inline-block; min-width: 20px; margin-left: 4px; padding: 1px 5px;
@@ -110,7 +111,7 @@ a:hover { color: var(--sts-red-deep); }
 
 .partsearch { position: relative; }
 .partsearch__input {
-  width: 100%; min-height: 44px; padding: 0 14px;
+  width: 100%; min-height: 40px; padding: 0 14px;
   background: var(--sts-paper); border: 1px solid var(--sts-border); border-radius: 2px;
   font-size: 15px; color: var(--sts-ink);
 }
@@ -221,7 +222,7 @@ a:hover { color: var(--sts-red-deep); }
 .category__blurb { max-width: 64ch; color: var(--sts-muted); margin-top: 12px; }
 .category__body { display: grid; grid-template-columns: 232px 1fr; gap: 32px; align-items: start; padding-bottom: var(--sts-rhythm); }
 
-.facets { position: sticky; top: 84px; }
+.facets { position: sticky; top: calc(var(--sts-sticky-top, 0px) + 16px); }
 .facets__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
 .facets__head h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--sts-muted); }
 .facet { border: 0; border-top: 1px solid var(--sts-hairline); margin: 0; padding: 14px 0; }
@@ -270,7 +271,10 @@ textarea { min-height: 96px; }
 .skutable thead th {
   font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
   color: var(--sts-muted); border-bottom: 1px solid var(--sts-border); white-space: nowrap;
-  position: sticky; top: 76px; background: var(--sts-paper); z-index: 1;
+  background: var(--sts-paper);
+  /* No position:sticky here. .tablewrap needs overflow-x:auto for narrow viewports, which makes
+     it a scroll container, and a sticky <th> inside one resolves against that container rather
+     than the viewport - it detaches and floats over the first data row. */
 }
 .skutable tbody tr:hover { background: var(--sts-surface); }
 .skutable tbody tr.is-current { background: var(--sts-surface); box-shadow: inset 3px 0 0 var(--sts-red); }
@@ -450,7 +454,6 @@ textarea { min-height: 96px; }
   .twoup, .why, .cathub { grid-template-columns: 1fr; }
   .proof__grid { grid-template-columns: 1fr; }
   .proof__grid > div + div { border-left: 0; border-top: 1px solid var(--sts-hairline); padding-left: 0; padding-top: 16px; }
-  .skutable thead th { position: static; }
   .ymm { grid-template-columns: 1fr; }
 }
 

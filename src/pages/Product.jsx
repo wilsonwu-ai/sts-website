@@ -4,6 +4,7 @@ import { productsBySlug, products, categoryBySlug, packLabel, unitPrice, formatM
 import { useCart } from '../context/CartContext'
 import Price from '../components/Price'
 import NotFound from './NotFound'
+import { asset } from '../lib/asset'
 
 /**
  * Product detail.
@@ -72,7 +73,7 @@ export default function Product() {
       <div className="pdp__top">
         <div className="pdp__media">
           <div className="pdp__placeholder">
-            <img src="./brand/sts-badge-512.png" alt="" width="120" height="120" />
+            <img src={asset("brand/sts-badge-512.png")} alt="" width="120" height="120" />
             <p className="mono">{product.sku}</p>
             <p className="pdp__photonote">Product photography to follow</p>
           </div>

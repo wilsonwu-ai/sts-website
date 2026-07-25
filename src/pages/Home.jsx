@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { categories, catalogStats, products, unitPrice, formatMoney } from '../lib/catalog'
+import { asset } from '../lib/asset'
 
 /**
  * Homepage.
@@ -78,7 +79,7 @@ export default function Home() {
               <li key={c.slug} className="catcard">
                 <Link to={`/catalog/${c.slug}`} className="catcard__link">
                   <span className="catcard__media" aria-hidden="true">
-                    <img src="./brand/sts-badge-512.png" alt="" width="56" height="56" />
+                    <img src={asset("brand/sts-badge-512.png")} alt="" width="56" height="56" />
                   </span>
                   <span className="catcard__body">
                     <span className="catcard__name">{c.name}</span>
@@ -120,7 +121,7 @@ export default function Home() {
         </div>
         <div className="story__media" aria-hidden="true">
           <div className="story__placeholder">
-            <img src="./brand/sts-badge-512.png" alt="" width="80" height="80" />
+            <img src={asset("brand/sts-badge-512.png")} alt="" width="80" height="80" />
             <p>Peachtree City warehouse</p>
           </div>
         </div>

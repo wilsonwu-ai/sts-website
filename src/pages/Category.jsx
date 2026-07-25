@@ -12,6 +12,7 @@ import {
 import { useAccount } from '../context/AccountContext'
 import { useCart } from '../context/CartContext'
 import NotFound from './NotFound'
+import { asset } from '../lib/asset'
 
 /**
  * Category browse.
@@ -294,7 +295,7 @@ function ResultGrid({ rows }) {
             */}
             <Link to={`/products/${p.slug}`} className="card__media" aria-hidden="true" tabIndex={-1}>
               <div className="card__placeholder">
-                <img src="./brand/sts-badge-512.png" alt="" width="64" height="64" />
+                <img src={asset("brand/sts-badge-512.png")} alt="" width="64" height="64" />
                 <span className="mono">{p.sku}</span>
               </div>
             </Link>
