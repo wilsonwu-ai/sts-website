@@ -12,6 +12,8 @@ import {
 import { useAccount } from '../context/AccountContext'
 import { useCart } from '../context/CartContext'
 import NotFound from './NotFound'
+import SpecPlate from '../components/SpecPlate'
+import MatrixTable from '../components/MatrixTable'
 import { asset } from '../lib/asset'
 
 /**
@@ -40,9 +42,9 @@ const SORTS = {
 export default function Category() {
   const { category } = useParams()
   const [params, setParams] = useSearchParams()
-  const [view, setView] = useState('table')
+  const [view, setView] = useState('matrix')
   const [sort, setSort] = useState('size')
-  const [limit, setLimit] = useState(60)
+  const [limit, setLimit] = useState(120)
 
   const meta = categoryBySlug.get(category)
   const pool = useMemo(() => (meta ? categoryProducts(category) : []), [category, meta])
@@ -77,7 +79,7 @@ export default function Category() {
     if (updated.length) next.set(key, updated.join('|'))
     else next.delete(key)
     setParams(next, { replace: true })
-    setLimit(60)
+    setLimit(120)
   }
 
   const clearAll = () => setParams(new URLSearchParams(), { replace: true })
@@ -148,10 +150,17 @@ export default function Category() {
               <div className="viewtoggle" role="group" aria-label="View">
                 <button
                   type="button"
+                  aria-pressed={view === 'matrix'}
+                  onClick={() => setView('matrix')}
+                >
+                  Series
+                </button>
+                <button
+                  type="button"
                   aria-pressed={view === 'table'}
                   onClick={() => setView('table')}
                 >
-                  Table
+                  Flat
                 </button>
                 <button
                   type="button"
@@ -185,6 +194,8 @@ export default function Category() {
                 Clear all filters
               </button>
             </div>
+          ) : view === 'matrix' ? (
+            <MatrixTable rows={filtered.slice(0, limit)} />
           ) : view === 'table' ? (
             <ResultTable rows={filtered.slice(0, limit)} />
           ) : (
@@ -294,10 +305,7 @@ function ResultGrid({ rows }) {
               page moves when the client's photography finally lands.
             */}
             <Link to={`/products/${p.slug}`} className="card__media" aria-hidden="true" tabIndex={-1}>
-              <div className="card__placeholder">
-                <img src={asset("brand/sts-badge-512.png")} alt="" width="64" height="64" />
-                <span className="mono">{p.sku}</span>
-              </div>
+              <SpecPlate product={p} tier="B" />
             </Link>
             <div className="card__body">
               <Link className="card__title" to={`/products/${p.slug}`}>{p.name}</Link>

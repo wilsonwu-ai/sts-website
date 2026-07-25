@@ -467,3 +467,115 @@ textarea { min-height: 96px; }
 .contact__nap { font-style: normal; line-height: 1.7; }
 .contact__phone { font-size: 20px; font-weight: 600; }
 .contact__note { font-size: 14px; color: var(--sts-muted); }
+
+/* --------------------------------------------------------------------- spec plate
+
+   The container for every product image slot. Grid and registration ticks are painted by
+   ::before/::after at z-index 0; any <img> or <svg> sits at z-index 1, so a real photograph is
+   never painted over by the grid when the client's shoot lands. */
+
+.plate {
+  margin: 0;
+  border: 1px solid var(--sts-border);
+  border-radius: 4px;
+  background: var(--sts-ground);
+  overflow: hidden;
+}
+
+.plate__caption {
+  display: flex; justify-content: space-between; gap: 12px;
+  padding: 9px 12px;
+  border-bottom: 1px solid rgba(250, 250, 248, 0.14);
+  font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--sts-dark-muted);
+}
+.plate__sku { color: var(--sts-red-bright); }
+
+.plate__frame {
+  position: relative;
+  aspect-ratio: 1 / 1;      /* locked, per the image system: nothing moves when photos land */
+  display: grid; place-items: center;
+  background: var(--sts-ground);
+}
+
+/* engineering grid, masked so it fades out before the edges */
+.plate__frame::before {
+  content: ''; position: absolute; inset: 0; z-index: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse at center, #000 55%, transparent 100%);
+}
+
+/* registration ticks: four 12px L-shapes, inset 10px */
+.plate__frame::after {
+  content: ''; position: absolute; inset: 10px; z-index: 0; pointer-events: none;
+  background:
+    linear-gradient(var(--sts-red-bright), var(--sts-red-bright)) left top / 12px 1px no-repeat,
+    linear-gradient(var(--sts-red-bright), var(--sts-red-bright)) left top / 1px 12px no-repeat,
+    linear-gradient(var(--sts-red-bright), var(--sts-red-bright)) right top / 12px 1px no-repeat,
+    linear-gradient(var(--sts-red-bright), var(--sts-red-bright)) right top / 1px 12px no-repeat,
+    linear-gradient(var(--sts-red-bright), var(--sts-red-bright)) left bottom / 12px 1px no-repeat,
+    linear-gradient(var(--sts-red-bright), var(--sts-red-bright)) left bottom / 1px 12px no-repeat,
+    linear-gradient(var(--sts-red-bright), var(--sts-red-bright)) right bottom / 12px 1px no-repeat,
+    linear-gradient(var(--sts-red-bright), var(--sts-red-bright)) right bottom / 1px 12px no-repeat;
+  opacity: 0.85;
+}
+
+.plate__art, .plate__frame > img, .plate__blank { position: relative; z-index: 1; }
+.plate__art { width: 100%; height: 100%; display: grid; place-items: center; padding: 6%; }
+.plate__art svg { width: 100%; height: 100%; }
+
+/* contain, always: mixed-quality client photography on mixed grounds normalises instead of
+   being centre-cropped through the subject */
+.plate__frame > img {
+  width: 100%; height: 100%;
+  object-fit: contain; object-position: center;
+  background: var(--sts-ground);
+}
+
+.plate__blank { display: grid; place-items: center; gap: 10px; text-align: center; }
+.plate__blank img { width: 32%; height: auto; opacity: 0.12; }
+.plate__blank span { font-size: 11px; color: var(--sts-muted); }
+
+.plate__specs {
+  display: flex; flex-wrap: wrap; gap: 4px 14px;
+  padding: 9px 12px;
+  border-top: 1px solid rgba(250, 250, 248, 0.14);
+  font-size: 10px; letter-spacing: 0.05em; color: var(--sts-dark-muted);
+}
+
+/* Tier B, in cards: no caption bar, no spec bar, tighter ticks. */
+.plate--b .plate__frame::after { inset: 7px; }
+.pdp__drawnote { margin: 12px 0 0; font-size: 12px; color: var(--sts-muted); max-width: 46ch; }
+.card__media .plate { border-radius: 0; border: 0; border-bottom: 1px solid var(--sts-hairline); }
+
+/* --------------------------------------------------------------------- matrix catalog */
+
+.matrix { display: grid; gap: 34px; margin-top: 20px; }
+.matrix__group { border: 1px solid var(--sts-hairline); background: var(--sts-surface); }
+.matrix__head {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; flex-wrap: wrap;
+  padding: 16px 18px; border-bottom: 1px solid var(--sts-border); background: var(--sts-paper);
+}
+.matrix__head h3 { font-size: 17px; margin: 0 0 8px; }
+.matrix__chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; }
+.matrix__meta { font-size: 12px; color: var(--sts-muted); }
+.matrix__warn {
+  padding: 2px 8px; background: var(--sts-low-stock); color: #fff;
+  border-radius: 2px; font-size: 10px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.05em;
+}
+.matrix__range { font-size: 17px; font-weight: 700; color: var(--sts-ink); margin: 0; white-space: nowrap; }
+.matrix__rangeuom { font-size: 12px; font-weight: 500; color: var(--sts-muted); }
+.matrix .tablewrap { margin-top: 0; }
+.matrix .skutable th, .matrix .skutable td { padding-left: 18px; }
+.matrix .skutable tbody tr:last-child th, .matrix .skutable tbody tr:last-child td { border-bottom: 0; }
+
+@media print {
+  .preview-banner, .siteheader, .sitefooter, .facets, .results__controls, .btn { display: none !important; }
+  .matrix__group { break-inside: avoid; border-color: #999; }
+  body { background: #fff; }
+}

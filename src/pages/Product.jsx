@@ -3,8 +3,8 @@ import { useParams, Link } from 'react-router-dom'
 import { productsBySlug, products, categoryBySlug, packLabel, unitPrice, formatMoney } from '../lib/catalog'
 import { useCart } from '../context/CartContext'
 import Price from '../components/Price'
+import SpecPlate from '../components/SpecPlate'
 import NotFound from './NotFound'
-import { asset } from '../lib/asset'
 
 /**
  * Product detail.
@@ -72,11 +72,11 @@ export default function Product() {
 
       <div className="pdp__top">
         <div className="pdp__media">
-          <div className="pdp__placeholder">
-            <img src={asset("brand/sts-badge-512.png")} alt="" width="120" height="120" />
-            <p className="mono">{product.sku}</p>
-            <p className="pdp__photonote">Product photography to follow</p>
-          </div>
+          <SpecPlate product={product} tier="A" />
+          <p className="pdp__drawnote">
+            Parts are drawn from their own specification record. Profile, material and mass are
+            accurate to the data. Not to scale.
+          </p>
         </div>
 
         <div className="pdp__buy">
